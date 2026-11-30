@@ -1,0 +1,434 @@
+[
+  {
+    "question": 1,
+    "method": "PACE-4",
+    "host_bytes": 834404352,
+    "extra_root_bytes": 0,
+    "pause_ms": [
+      80.04477893700823,
+      79.45406000362709,
+      79.60261299740523
+    ],
+    "restore_to_token_ms": [
+      44.7575599537231,
+      44.07773300772533,
+      44.1516800201498
+    ],
+    "matching_top_choices": 235,
+    "positions": 256
+  },
+  {
+    "question": 1,
+    "method": "Independent 2-bit (groups of 64)",
+    "host_bytes": 570163200,
+    "extra_root_bytes": 0,
+    "pause_ms": [
+      68.04247596301138,
+      67.58015800733119,
+      67.63869506539777
+    ],
+    "restore_to_token_ms": [
+      39.56968797137961,
+      40.01168900867924,
+      39.5304870326072
+    ],
+    "matching_top_choices": 229,
+    "positions": 256
+  },
+  {
+    "question": 1,
+    "method": "Independent residual 2-bit (groups of 1024)",
+    "host_bytes": 499384320,
+    "extra_root_bytes": 75497472,
+    "pause_ms": [
+      62.429282057564706,
+      62.39419401390478,
+      62.237085949163884
+    ],
+    "restore_to_token_ms": [
+      38.12258300604299,
+      37.89915097877383,
+      37.95974497916177
+    ],
+    "matching_top_choices": 23,
+    "positions": 256
+  },
+  {
+    "question": 1,
+    "method": "Cross-candidate 2-bit",
+    "host_bytes": 499384320,
+    "extra_root_bytes": 75497472,
+    "pause_ms": [
+      61.90550106111914,
+      61.963844986166805,
+      61.7575510405004
+    ],
+    "restore_to_token_ms": [
+      37.67037304351106,
+      37.391149962786585,
+      37.52723801881075
+    ],
+    "matching_top_choices": 234,
+    "positions": 256
+  },
+  {
+    "question": 5,
+    "method": "PACE-4",
+    "host_bytes": 834404352,
+    "extra_root_bytes": 0,
+    "pause_ms": [
+      79.40238196169958,
+      79.57923697540537,
+      80.08412894560024
+    ],
+    "restore_to_token_ms": [
+      44.160021003335714,
+      44.53906498383731,
+      44.2199109820649
+    ],
+    "matching_top_choices": 240,
+    "positions": 256
+  },
+  {
+    "question": 5,
+    "method": "Independent 2-bit (groups of 64)",
+    "host_bytes": 570163200,
+    "extra_root_bytes": 0,
+    "pause_ms": [
+      67.97197094419971,
+      68.03380901692435,
+      67.82647297950462
+    ],
+    "restore_to_token_ms": [
+      39.57356297178194,
+      39.68171100132167,
+      39.47869996773079
+    ],
+    "matching_top_choices": 231,
+    "positions": 256
+  },
+  {
+    "question": 5,
+    "method": "Independent residual 2-bit (groups of 1024)",
+    "host_bytes": 499384320,
+    "extra_root_bytes": 75497472,
+    "pause_ms": [
+      62.400433991570026,
+      62.46774300234392,
+      62.89637502050027
+    ],
+    "restore_to_token_ms": [
+      37.81738399993628,
+      37.797619006596506,
+      37.83790400484577
+    ],
+    "matching_top_choices": 23,
+    "positions": 256
+  },
+  {
+    "question": 5,
+    "method": "Cross-candidate 2-bit",
+    "host_bytes": 499384320,
+    "extra_root_bytes": 75497472,
+    "pause_ms": [
+      62.38154199672863,
+      61.81730900425464,
+      62.19540099846199
+    ],
+    "restore_to_token_ms": [
+      38.09471701970324,
+      37.5100770033896,
+      37.8897319897078
+    ],
+    "matching_top_choices": 242,
+    "positions": 256
+  },
+  {
+    "question": 9,
+    "method": "PACE-4",
+    "host_bytes": 834404352,
+    "extra_root_bytes": 0,
+    "pause_ms": [
+      79.15534096537158,
+      80.96913801273331,
+      79.15615703677759
+    ],
+    "restore_to_token_ms": [
+      44.06879999442026,
+      44.95092498837039,
+      44.08770304871723
+    ],
+    "matching_top_choices": 244,
+    "positions": 256
+  },
+  {
+    "question": 9,
+    "method": "Independent 2-bit (groups of 64)",
+    "host_bytes": 570163200,
+    "extra_root_bytes": 0,
+    "pause_ms": [
+      68.23597400216386,
+      67.15281802462414,
+      68.29102395568043
+    ],
+    "restore_to_token_ms": [
+      39.81414600275457,
+      39.68378598801792,
+      39.44251500070095
+    ],
+    "matching_top_choices": 237,
+    "positions": 256
+  },
+  {
+    "question": 9,
+    "method": "Independent residual 2-bit (groups of 1024)",
+    "host_bytes": 499384320,
+    "extra_root_bytes": 75497472,
+    "pause_ms": [
+      62.24540498806164,
+      62.44568299734965,
+      62.86370602902025
+    ],
+    "restore_to_token_ms": [
+      37.99891599919647,
+      37.92954096570611,
+      38.023209024686366
+    ],
+    "matching_top_choices": 22,
+    "positions": 256
+  },
+  {
+    "question": 9,
+    "method": "Cross-candidate 2-bit",
+    "host_bytes": 499384320,
+    "extra_root_bytes": 75497472,
+    "pause_ms": [
+      61.88644398935139,
+      62.11072095902637,
+      62.1081410208717
+    ],
+    "restore_to_token_ms": [
+      37.67348499968648,
+      37.8242899896577,
+      37.89409401360899
+    ],
+    "matching_top_choices": 246,
+    "positions": 256
+  },
+  {
+    "question": 13,
+    "method": "PACE-4",
+    "host_bytes": 834404352,
+    "extra_root_bytes": 0,
+    "pause_ms": [
+      79.12287797080353,
+      79.29171895375475,
+      79.88626603037119
+    ],
+    "restore_to_token_ms": [
+      44.104788976255804,
+      44.01838296325877,
+      44.38276001019403
+    ],
+    "matching_top_choices": 250,
+    "positions": 256
+  },
+  {
+    "question": 13,
+    "method": "Independent 2-bit (groups of 64)",
+    "host_bytes": 570163200,
+    "extra_root_bytes": 0,
+    "pause_ms": [
+      67.79053597711027,
+      68.51337396074086,
+      67.85490101901814
+    ],
+    "restore_to_token_ms": [
+      39.50839798199013,
+      40.36350001115352,
+      39.689466007985175
+    ],
+    "matching_top_choices": 237,
+    "positions": 256
+  },
+  {
+    "question": 13,
+    "method": "Independent residual 2-bit (groups of 1024)",
+    "host_bytes": 499384320,
+    "extra_root_bytes": 75497472,
+    "pause_ms": [
+      62.729181023314595,
+      62.248155067209154,
+      62.936905946116894
+    ],
+    "restore_to_token_ms": [
+      38.21815102128312,
+      37.75605501141399,
+      37.822444981429726
+    ],
+    "matching_top_choices": 19,
+    "positions": 256
+  },
+  {
+    "question": 13,
+    "method": "Cross-candidate 2-bit",
+    "host_bytes": 499384320,
+    "extra_root_bytes": 75497472,
+    "pause_ms": [
+      62.00204498600215,
+      61.59266200847924,
+      61.48611498065293
+    ],
+    "restore_to_token_ms": [
+      37.48050099238753,
+      37.4419090221636,
+      37.34253300353885
+    ],
+    "matching_top_choices": 248,
+    "positions": 256
+  },
+  {
+    "question": 17,
+    "method": "PACE-4",
+    "host_bytes": 834404352,
+    "extra_root_bytes": 0,
+    "pause_ms": [
+      79.79528896976262,
+      79.68738803174347,
+      79.39801801694557
+    ],
+    "restore_to_token_ms": [
+      44.09637599019334,
+      44.32762903161347,
+      44.20651402324438
+    ],
+    "matching_top_choices": 241,
+    "positions": 256
+  },
+  {
+    "question": 17,
+    "method": "Independent 2-bit (groups of 64)",
+    "host_bytes": 570163200,
+    "extra_root_bytes": 0,
+    "pause_ms": [
+      68.53640207555145,
+      67.86436698166654,
+      67.63830297859386
+    ],
+    "restore_to_token_ms": [
+      39.83841004082933,
+      39.616346010006964,
+      40.11672403430566
+    ],
+    "matching_top_choices": 229,
+    "positions": 256
+  },
+  {
+    "question": 17,
+    "method": "Independent residual 2-bit (groups of 1024)",
+    "host_bytes": 499384320,
+    "extra_root_bytes": 75497472,
+    "pause_ms": [
+      62.39027000265196,
+      62.28747998829931,
+      62.54985503619537
+    ],
+    "restore_to_token_ms": [
+      37.78457100270316,
+      37.8156200167723,
+      38.342689047567546
+    ],
+    "matching_top_choices": 30,
+    "positions": 256
+  },
+  {
+    "question": 17,
+    "method": "Cross-candidate 2-bit",
+    "host_bytes": 499384320,
+    "extra_root_bytes": 75497472,
+    "pause_ms": [
+      61.85751501470804,
+      61.90129794413224,
+      61.61355599761009
+    ],
+    "restore_to_token_ms": [
+      37.622976989950985,
+      37.678712978959084,
+      37.43620100431144
+    ],
+    "matching_top_choices": 241,
+    "positions": 256
+  },
+  {
+    "question": 25,
+    "method": "PACE-4",
+    "host_bytes": 834404352,
+    "extra_root_bytes": 0,
+    "pause_ms": [
+      79.42900696070865,
+      79.61521198740229,
+      79.07563797198236
+    ],
+    "restore_to_token_ms": [
+      44.05653296271339,
+      44.309680990409106,
+      44.233198976144195
+    ],
+    "matching_top_choices": 241,
+    "positions": 256
+  },
+  {
+    "question": 25,
+    "method": "Independent 2-bit (groups of 64)",
+    "host_bytes": 570163200,
+    "extra_root_bytes": 0,
+    "pause_ms": [
+      67.90438800817356,
+      70.17146906582639,
+      68.3706320123747
+    ],
+    "restore_to_token_ms": [
+      39.48439902160317,
+      41.966181015595794,
+      39.57566199824214
+    ],
+    "matching_top_choices": 230,
+    "positions": 256
+  },
+  {
+    "question": 25,
+    "method": "Independent residual 2-bit (groups of 1024)",
+    "host_bytes": 499384320,
+    "extra_root_bytes": 75497472,
+    "pause_ms": [
+      62.46658391319215,
+      62.7629830269143,
+      62.47414997778833
+    ],
+    "restore_to_token_ms": [
+      37.83100994769484,
+      38.24821801390499,
+      37.982146022841334
+    ],
+    "matching_top_choices": 21,
+    "positions": 256
+  },
+  {
+    "question": 25,
+    "method": "Cross-candidate 2-bit",
+    "host_bytes": 499384320,
+    "extra_root_bytes": 75497472,
+    "pause_ms": [
+      62.00046295998618,
+      61.99930899310857,
+      61.92409404320642
+    ],
+    "restore_to_token_ms": [
+      37.83719096099958,
+      37.81566902762279,
+      37.56836603861302
+    ],
+    "matching_top_choices": 242,
+    "positions": 256
+  }
+]
