@@ -41,7 +41,23 @@ class ReferenceLayer:
         return self.codes.nbytes + self.factors.nbytes
 
     def restore(self, ancestor, candidates=None):
-        codes = self.codes if candidates is None else self.codes[list(candidates)]
+        ancestor = np.asarray(ancestor, dtype=np.float32)
+        heads, width = self.factors.shape[1], self.factors.shape[-1]
+        if ancestor.shape != (heads, width, width):
+            raise ValueError("ancestor shape must match the archived state")
+        codes = self.codes
+        if candidates is not None:
+            ids = np.asarray(list(candidates))
+            if (
+                ids.ndim != 1
+                or not len(ids)
+                or ids.dtype.kind not in "iu"
+                or np.any((ids < 0) | (ids >= len(codes)))
+            ):
+                raise ValueError(
+                    "expected a nonempty sequence of valid candidate indices"
+                )
+            codes = codes[ids]
         center, spacing = _tables(self.factors)
         unpacked = (codes[..., None] >> np.array([0, 2, 4, 6], dtype=np.uint8)) & 3
         levels = unpacked.reshape(len(codes), *center.shape).astype(np.float32)
@@ -54,7 +70,12 @@ def pack(states, ancestor):
     """Pass the same BF16-rounded ancestor values to both pack and restore."""
     states = np.asarray(states, dtype=np.float32)
     ancestor = np.asarray(ancestor, dtype=np.float32)
-    if states.ndim != 4 or states.shape[1:] != ancestor.shape or ancestor.size % 4:
+    if (
+        states.ndim != 4
+        or min(states.shape) == 0
+        or states.shape[1:] != ancestor.shape
+        or ancestor.size % 4
+    ):
         raise ValueError(
             "expected [B,H,V,K] states and a matching [H,V,K] ancestor; H*V*K must be divisible by four"
         )

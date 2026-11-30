@@ -42,12 +42,7 @@ class PackedLayer:
     def to_host(self) -> "PackedLayer":
         return PackedLayer(self.codes.cpu(), self.factors.cpu())
 
-    @torch.inference_mode()
-    def restore(
-        self, ancestor: torch.Tensor, candidates: Sequence[int] | None = None
-    ) -> torch.Tensor:
-        """Decode all or selected candidates into FP32, in the requested order."""
-        _check_ancestor(ancestor)
+    def _selected_codes(self, candidates):
         count = self.codes.shape[0]
         if candidates is None:
             selected = self.codes
@@ -60,7 +55,15 @@ class PackedLayer:
             else:
                 index = torch.tensor(ids, device=self.codes.device, dtype=torch.long)
                 selected = self.codes.index_select(0, index)
+        return selected
 
+    @torch.inference_mode()
+    def restore(
+        self, ancestor: torch.Tensor, candidates: Sequence[int] | None = None
+    ) -> torch.Tensor:
+        """Decode all or selected candidates into FP32, in the requested order."""
+        _check_ancestor(ancestor)
+        selected = self._selected_codes(candidates)
         device = ancestor.device
         with torch.cuda.device(device):
             # Select on the storage device first, so restoring one host-resident branch
