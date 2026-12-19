@@ -4,3 +4,9 @@ __pycache__/
 *.egg-info/
 dist/
 build/
+.pytest_cache/
+figures/rebuilt/
+local_summary.json
+breadth_questions.json
+held_questions.json
+cross-run/

@@ -1,0 +1,62 @@
+{
+  "main": {
+    "original_file": "breadth_runs.json",
+    "records": 432
+  },
+  "dense27": {
+    "original_file": "breadth_runs.json",
+    "records": 96
+  },
+  "moe35": {
+    "original_file": "breadth_runs.json",
+    "records": 96
+  },
+  "live513": {
+    "original_file": "breadth_runs.json",
+    "records": 8
+  },
+  "eos": {
+    "original_file": "breadth_eos.json",
+    "records": 108
+  },
+  "width16": {
+    "original_file": "pc16_runs.json",
+    "records": 120
+  },
+  "width32": {
+    "original_file": "pc32_runs.json",
+    "records": 120
+  },
+  "width128": {
+    "original_file": "pcsame128_runs.json",
+    "records": 72
+  },
+  "dasc": {
+    "original_file": "paired.json",
+    "records": 144
+  },
+  "codecs": {
+    "original_file": "formal_results.json",
+    "records": 180
+  },
+  "grouping": {
+    "original_file": "abl2026_exact_results.json",
+    "records": 192
+  },
+  "writeback": {
+    "original_file": "full_axis_results.json",
+    "records": 12
+  },
+  "fork": {
+    "original_file": "base_rows.json",
+    "records": 108
+  },
+  "fork_free_dasc": {
+    "original_file": "dasc_rows.json",
+    "records": 108
+  },
+  "hybrid": {
+    "original_file": "follow_formal.json",
+    "records": 144
+  }
+}

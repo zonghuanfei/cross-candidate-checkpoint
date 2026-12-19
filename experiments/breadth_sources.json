@@ -1,0 +1,23 @@
+[
+  {
+    "suite": "OpenBookQA",
+    "url": "https://huggingface.co/datasets/allenai/openbookqa/resolve/388097ea7776314e93a529163e0fea805b8a6454/main/test-00000-of-00001.parquet",
+    "split": "main/test",
+    "source_rows": 500,
+    "downloaded_bytes": 55535
+  },
+  {
+    "suite": "CommonsenseQA",
+    "url": "https://huggingface.co/datasets/tau/commonsense_qa/resolve/94630fe30dad47192a8546eb75f094926d47e155/data/validation-00000-of-00001.parquet",
+    "split": "validation",
+    "source_rows": 1221,
+    "downloaded_bytes": 160240
+  },
+  {
+    "suite": "LogiQA",
+    "url": "https://raw.githubusercontent.com/lgw863/LogiQA-dataset/ff6c4cbca47627b3ac2da94a29fa28204a167b41/Test.txt",
+    "split": "English/test",
+    "source_rows": 651,
+    "downloaded_bytes": 559060
+  }
+]

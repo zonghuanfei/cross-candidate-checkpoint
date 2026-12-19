@@ -1,0 +1,1922 @@
+[
+  {
+    "index": 0,
+    "dataset": "OpenBookQA",
+    "question_id": "767",
+    "gold": "A",
+    "fixed8": true,
+    "long_pauses": true,
+    "native": {
+      "write_ms": 22.470200958196074,
+      "readback_ms": 39.94203102774918,
+      "pause_ms": 62.412231985945255,
+      "correct_candidates": 32,
+      "vote": "A",
+      "answers": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    "independent": {
+      "write_ms": 15.169576043263078,
+      "readback_ms": 34.978774026967585,
+      "pause_ms": 50.14835007023066,
+      "correct_candidates": 32,
+      "vote": "A",
+      "answers": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    "cross": {
+      "write_ms": 13.32205004291609,
+      "readback_ms": 33.19661400746554,
+      "pause_ms": 46.51866405038163,
+      "correct_candidates": 32,
+      "vote": "A",
+      "answers": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    }
+  },
+  {
+    "index": 1,
+    "dataset": "CommonsenseQA",
+    "question_id": "637c710ec9582fd9b9e8eaa3f3fe83bb",
+    "gold": "B",
+    "fixed8": true,
+    "long_pauses": true,
+    "native": {
+      "write_ms": 22.239379002712667,
+      "readback_ms": 39.83149497071281,
+      "pause_ms": 62.07087397342548,
+      "correct_candidates": 32,
+      "vote": "B",
+      "answers": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+    },
+    "independent": {
+      "write_ms": 16.112752025946975,
+      "readback_ms": 35.088184056803584,
+      "pause_ms": 51.20093608275056,
+      "correct_candidates": 32,
+      "vote": "B",
+      "answers": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+    },
+    "cross": {
+      "write_ms": 13.448345009237528,
+      "readback_ms": 33.29961298732087,
+      "pause_ms": 46.7479579965584,
+      "correct_candidates": 32,
+      "vote": "B",
+      "answers": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+    }
+  },
+  {
+    "index": 2,
+    "dataset": "LogiQA",
+    "question_id": "20",
+    "gold": "B",
+    "fixed8": true,
+    "long_pauses": true,
+    "native": {
+      "write_ms": 21.804782969411463,
+      "readback_ms": 39.09030801150948,
+      "pause_ms": 60.89509098092094,
+      "correct_candidates": 32,
+      "vote": "B",
+      "answers": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+    },
+    "independent": {
+      "write_ms": 15.73540800018236,
+      "readback_ms": 34.92366196587682,
+      "pause_ms": 50.65906996605918,
+      "correct_candidates": 32,
+      "vote": "B",
+      "answers": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+    },
+    "cross": {
+      "write_ms": 13.074360031168908,
+      "readback_ms": 33.19819999160245,
+      "pause_ms": 46.27256002277136,
+      "correct_candidates": 32,
+      "vote": "B",
+      "answers": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+    }
+  },
+  {
+    "index": 3,
+    "dataset": "OpenBookQA",
+    "question_id": "9-504",
+    "gold": "A",
+    "fixed8": true,
+    "long_pauses": true,
+    "native": {
+      "write_ms": 22.1466239891015,
+      "readback_ms": 39.413150981999934,
+      "pause_ms": 61.55977497110143,
+      "correct_candidates": 32,
+      "vote": "A",
+      "answers": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    "independent": {
+      "write_ms": 15.801778004970402,
+      "readback_ms": 34.80557899456471,
+      "pause_ms": 50.607356999535114,
+      "correct_candidates": 31,
+      "vote": "A",
+      "answers": "AAAAAAAAAAAAAAAAAAAAAAAAAADAAAAA"
+    },
+    "cross": {
+      "write_ms": 13.285564025864005,
+      "readback_ms": 33.168093010317534,
+      "pause_ms": 46.45365703618154,
+      "correct_candidates": 32,
+      "vote": "A",
+      "answers": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    }
+  },
+  {
+    "index": 4,
+    "dataset": "CommonsenseQA",
+    "question_id": "8becd2ee4e86258566a9c2b0e6d9544e",
+    "gold": "B",
+    "fixed8": true,
+    "long_pauses": true,
+    "native": {
+      "write_ms": 21.7901460127905,
+      "readback_ms": 39.17943895794451,
+      "pause_ms": 60.96958497073501,
+      "correct_candidates": 31,
+      "vote": "B",
+      "answers": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBC"
+    },
+    "independent": {
+      "write_ms": 15.842985012568533,
+      "readback_ms": 34.99925299547613,
+      "pause_ms": 50.84223800804466,
+      "correct_candidates": 28,
+      "vote": "B",
+      "answers": "BBBBBBBBBBCBBBBBBDBBBBBBBBABBBBC"
+    },
+    "cross": {
+      "write_ms": 13.581342005636543,
+      "readback_ms": 33.627755008637905,
+      "pause_ms": 47.20909701427445,
+      "correct_candidates": 31,
+      "vote": "B",
+      "answers": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBC"
+    }
+  },
+  {
+    "index": 5,
+    "dataset": "LogiQA",
+    "question_id": "480",
+    "gold": "A",
+    "fixed8": true,
+    "long_pauses": true,
+    "native": {
+      "write_ms": 21.77149400813505,
+      "readback_ms": 39.06609496334568,
+      "pause_ms": 60.83758897148073,
+      "correct_candidates": 15,
+      "vote": "A",
+      "answers": "DDBADDAAAABAAADADBADADDADDADBDAA"
+    },
+    "independent": {
+      "write_ms": 14.947589952498674,
+      "readback_ms": 34.81792699312791,
+      "pause_ms": 49.76551694562659,
+      "correct_candidates": 9,
+      "vote": "B",
+      "answers": "BBDBDBBDAABADBDABBABDDAABDBADADD"
+    },
+    "cross": {
+      "write_ms": 13.420026050880551,
+      "readback_ms": 33.301062998361886,
+      "pause_ms": 46.72108904924244,
+      "correct_candidates": 16,
+      "vote": "A",
+      "answers": "BDAAADDAADAAAADAABADDDDADDADAADD"
+    }
+  },
+  {
+    "index": 6,
+    "dataset": "OpenBookQA",
+    "question_id": "490",
+    "gold": "A",
+    "fixed8": true,
+    "long_pauses": true,
+    "native": {
+      "write_ms": 22.165856964420527,
+      "readback_ms": 39.55432598013431,
+      "pause_ms": 61.720182944554836,
+      "correct_candidates": 32,
+      "vote": "A",
+      "answers": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    "independent": {
+      "write_ms": 15.718974987976253,
+      "readback_ms": 35.11763399001211,
+      "pause_ms": 50.83660897798836,
+      "correct_candidates": 32,
+      "vote": "A",
+      "answers": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    "cross": {
+      "write_ms": 13.693614979274571,
+      "readback_ms": 33.98013801779598,
+      "pause_ms": 47.67375299707055,
+      "correct_candidates": 32,
+      "vote": "A",
+      "answers": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    }
+  },
+  {
+    "index": 7,
+    "dataset": "CommonsenseQA",
+    "question_id": "db0cfd52ca6b2bbfcf26d1a898fd929b",
+    "gold": "C",
+    "fixed8": true,
+    "long_pauses": true,
+    "native": {
+      "write_ms": 22.18253497267142,
+      "readback_ms": 40.05793004762381,
+      "pause_ms": 62.24046502029523,
+      "correct_candidates": 32,
+      "vote": "C",
+      "answers": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+    },
+    "independent": {
+      "write_ms": 14.864059980027378,
+      "readback_ms": 35.01816396601498,
+      "pause_ms": 49.88222394604236,
+      "correct_candidates": 32,
+      "vote": "C",
+      "answers": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+    },
+    "cross": {
+      "write_ms": 13.468952034600079,
+      "readback_ms": 33.880461007356644,
+      "pause_ms": 47.34941304195672,
+      "correct_candidates": 32,
+      "vote": "C",
+      "answers": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+    }
+  },
+  {
+    "index": 8,
+    "dataset": "LogiQA",
+    "question_id": "298",
+    "gold": "C",
+    "fixed8": true,
+    "long_pauses": true,
+    "native": {
+      "write_ms": 21.7478449922055,
+      "readback_ms": 39.08804903039709,
+      "pause_ms": 60.83589402260259,
+      "correct_candidates": 1,
+      "vote": "B",
+      "answers": "BBBBBDBBBBBBABBDBBBBBABBBDBBDBBC"
+    },
+    "independent": {
+      "write_ms": 15.676440030802041,
+      "readback_ms": 34.76306301308796,
+      "pause_ms": 50.43950304389,
+      "correct_candidates": 4,
+      "vote": "B",
+      "answers": "BCBCBCBBDBBDBBBDDDBBBBCBBDDBDBDB"
+    },
+    "cross": {
+      "write_ms": 13.12710001366213,
+      "readback_ms": 33.40606403071433,
+      "pause_ms": 46.53316404437646,
+      "correct_candidates": 1,
+      "vote": "B",
+      "answers": "BBBBBDBDBBBBDBBBBDBBBBCDBBBBBBBD"
+    }
+  },
+  {
+    "index": 9,
+    "dataset": "OpenBookQA",
+    "question_id": "170",
+    "gold": "C",
+    "fixed8": true,
+    "long_pauses": true,
+    "native": {
+      "write_ms": 21.863233007024974,
+      "readback_ms": 39.15434400551021,
+      "pause_ms": 61.017577012535185,
+      "correct_candidates": 16,
+      "vote": "B",
+      "answers": "BCCCCBBBCCBCBCBBCBCCCBCBBCCBBCBB"
+    },
+    "independent": {
+      "write_ms": 15.01850801287219,
+      "readback_ms": 34.977369010448456,
+      "pause_ms": 49.995877023320645,
+      "correct_candidates": 13,
+      "vote": "B",
+      "answers": "CCCCBCBBCBBCCBBCBABBCBBBBCCBCBBB"
+    },
+    "cross": {
+      "write_ms": 13.379190000705421,
+      "readback_ms": 33.55932899285108,
+      "pause_ms": 46.9385189935565,
+      "correct_candidates": 17,
+      "vote": "C",
+      "answers": "BACCCCBCCCBBBCBCBBCCCBCBBCCBBCBC"
+    }
+  },
+  {
+    "index": 10,
+    "dataset": "CommonsenseQA",
+    "question_id": "a651ffa44ac5febf0aede6748899b981",
+    "gold": "B",
+    "fixed8": true,
+    "long_pauses": true,
+    "native": {
+      "write_ms": 21.726795996073633,
+      "readback_ms": 39.63137499522418,
+      "pause_ms": 61.35817099129781,
+      "correct_candidates": 27,
+      "vote": "B",
+      "answers": "BBBBBBBABBBBBBBABBBABDBBBBBABBBB"
+    },
+    "independent": {
+      "write_ms": 15.895268006715924,
+      "readback_ms": 34.79137603426352,
+      "pause_ms": 50.686644040979445,
+      "correct_candidates": 26,
+      "vote": "B",
+      "answers": "BBBBBBBABBBBBBBABBBAACBBBBBABBBB"
+    },
+    "cross": {
+      "write_ms": 13.376122049521655,
+      "readback_ms": 33.54428696911782,
+      "pause_ms": 46.920409018639475,
+      "correct_candidates": 27,
+      "vote": "B",
+      "answers": "BBBBBBBABBBBBBBABBBABDBBBBBABBBB"
+    }
+  },
+  {
+    "index": 11,
+    "dataset": "LogiQA",
+    "question_id": "538",
+    "gold": "D",
+    "fixed8": true,
+    "long_pauses": true,
+    "native": {
+      "write_ms": 22.60125702014193,
+      "readback_ms": 40.25693400762975,
+      "pause_ms": 62.85819102777168,
+      "correct_candidates": 30,
+      "vote": "D",
+      "answers": "DDDDDDDADDDDDDDDDDDDDDDDDDDDDDAD"
+    },
+    "independent": {
+      "write_ms": 15.075828996486962,
+      "readback_ms": 35.762710962444544,
+      "pause_ms": 50.838539958931506,
+      "correct_candidates": 31,
+      "vote": "D",
+      "answers": "DDDDDDDADDDDDDDDDDDDDDDDDDDDDDDD"
+    },
+    "cross": {
+      "write_ms": 13.279385981149971,
+      "readback_ms": 33.183404011651874,
+      "pause_ms": 46.462789992801845,
+      "correct_candidates": 30,
+      "vote": "D",
+      "answers": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDAA"
+    }
+  },
+  {
+    "index": 12,
+    "dataset": "OpenBookQA",
+    "question_id": "1618",
+    "gold": "A",
+    "fixed8": false,
+    "long_pauses": true,
+    "native": {
+      "write_ms": 22.503568965476006,
+      "readback_ms": 39.988534001167864,
+      "pause_ms": 62.49210296664387,
+      "correct_candidates": 32,
+      "vote": "A",
+      "answers": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    "independent": {
+      "write_ms": 15.736130008008331,
+      "readback_ms": 35.050767997745425,
+      "pause_ms": 50.786898005753756,
+      "correct_candidates": 32,
+      "vote": "A",
+      "answers": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    "cross": {
+      "write_ms": 13.688745035324246,
+      "readback_ms": 33.25209399918094,
+      "pause_ms": 46.94083903450519,
+      "correct_candidates": 31,
+      "vote": "A",
+      "answers": "AABAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    }
+  },
+  {
+    "index": 13,
+    "dataset": "CommonsenseQA",
+    "question_id": "ecbc1ab06ad1ed6c53e5293d7a90ebd3",
+    "gold": "D",
+    "fixed8": false,
+    "long_pauses": true,
+    "native": {
+      "write_ms": 21.73584495903924,
+      "readback_ms": 39.34296499937773,
+      "pause_ms": 61.07880995841697,
+      "correct_candidates": 12,
+      "vote": "C",
+      "answers": "DADCCDCCDDDCCCCDCDDCCDCCCCCCCDDC"
+    },
+    "independent": {
+      "write_ms": 15.00424201367423,
+      "readback_ms": 35.07704200455919,
+      "pause_ms": 50.08128401823342,
+      "correct_candidates": 17,
+      "vote": "D",
+      "answers": "DCDDCDDCDDDCDDDDCDCCDDCCCCCCCDDC"
+    },
+    "cross": {
+      "write_ms": 13.833615987095982,
+      "readback_ms": 34.45747401565313,
+      "pause_ms": 48.291090002749115,
+      "correct_candidates": 14,
+      "vote": "C",
+      "answers": "CCDCCCCCDDDCCDCDCDDCDCCCCCDDDCDD"
+    }
+  },
+  {
+    "index": 14,
+    "dataset": "LogiQA",
+    "question_id": "541",
+    "gold": "A",
+    "fixed8": false,
+    "long_pauses": true,
+    "native": {
+      "write_ms": 21.776730951387435,
+      "readback_ms": 39.077400986570865,
+      "pause_ms": 60.8541319379583,
+      "correct_candidates": 0,
+      "vote": "D",
+      "answers": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"
+    },
+    "independent": {
+      "write_ms": 15.95604297472164,
+      "readback_ms": 35.34410102292895,
+      "pause_ms": 51.30014399765059,
+      "correct_candidates": 0,
+      "vote": "D",
+      "answers": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"
+    },
+    "cross": {
+      "write_ms": 13.195820967666805,
+      "readback_ms": 33.193418988958,
+      "pause_ms": 46.389239956624806,
+      "correct_candidates": 0,
+      "vote": "D",
+      "answers": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"
+    }
+  },
+  {
+    "index": 15,
+    "dataset": "OpenBookQA",
+    "question_id": "530",
+    "gold": "B",
+    "fixed8": false,
+    "long_pauses": true,
+    "native": {
+      "write_ms": 21.78039902355522,
+      "readback_ms": 39.43572397110984,
+      "pause_ms": 61.21612299466506,
+      "correct_candidates": 32,
+      "vote": "B",
+      "answers": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+    },
+    "independent": {
+      "write_ms": 15.758335997816175,
+      "readback_ms": 34.85280304448679,
+      "pause_ms": 50.611139042302966,
+      "correct_candidates": 32,
+      "vote": "B",
+      "answers": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+    },
+    "cross": {
+      "write_ms": 13.086558028589934,
+      "readback_ms": 33.259705000091344,
+      "pause_ms": 46.34626302868128,
+      "correct_candidates": 32,
+      "vote": "B",
+      "answers": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+    }
+  },
+  {
+    "index": 16,
+    "dataset": "CommonsenseQA",
+    "question_id": "b6bbe013995fdb5def3d504319af0791",
+    "gold": "C",
+    "fixed8": false,
+    "long_pauses": true,
+    "native": {
+      "write_ms": 21.959669014904648,
+      "readback_ms": 40.08989001158625,
+      "pause_ms": 62.0495590264909,
+      "correct_candidates": 30,
+      "vote": "C",
+      "answers": "CCCCCCCCCCCCCCCCCCECCCBCCCCCCCCC"
+    },
+    "independent": {
+      "write_ms": 16.101044020615518,
+      "readback_ms": 34.88443902460858,
+      "pause_ms": 50.9854830452241,
+      "correct_candidates": 30,
+      "vote": "C",
+      "answers": "CCCCCCCCCCCCCCCCCCECCCBCCCCCCCCC"
+    },
+    "cross": {
+      "write_ms": 13.231138000264764,
+      "readback_ms": 33.43233704799786,
+      "pause_ms": 46.663475048262626,
+      "correct_candidates": 30,
+      "vote": "C",
+      "answers": "CCCCCCCCCCCCCCCCCCECCBCCCCCCCCCC"
+    }
+  },
+  {
+    "index": 17,
+    "dataset": "LogiQA",
+    "question_id": "74",
+    "gold": "D",
+    "fixed8": false,
+    "long_pauses": true,
+    "native": {
+      "write_ms": 21.850098040886223,
+      "readback_ms": 39.67481997096911,
+      "pause_ms": 61.524918011855334,
+      "correct_candidates": 30,
+      "vote": "D",
+      "answers": "DDDDDDDDDDDDDADDDDDDADDDDDDDDDDD"
+    },
+    "independent": {
+      "write_ms": 15.998402959667146,
+      "readback_ms": 34.89270096179098,
+      "pause_ms": 50.891103921458125,
+      "correct_candidates": 30,
+      "vote": "D",
+      "answers": "DDDDDDDDDDDDDADDDDDDADDDDDDDDDDD"
+    },
+    "cross": {
+      "write_ms": 13.090934022329748,
+      "readback_ms": 33.241948985960335,
+      "pause_ms": 46.33288300829008,
+      "correct_candidates": 31,
+      "vote": "D",
+      "answers": "DDDDDDDDDDDDDDDDDDDDADDDDDDDDDDD"
+    }
+  },
+  {
+    "index": 18,
+    "dataset": "OpenBookQA",
+    "question_id": "9-110",
+    "gold": "A",
+    "fixed8": false,
+    "long_pauses": true,
+    "native": {
+      "write_ms": 22.31339196441695,
+      "readback_ms": 39.230637019500136,
+      "pause_ms": 61.54402898391709,
+      "correct_candidates": 32,
+      "vote": "A",
+      "answers": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    "independent": {
+      "write_ms": 16.342077986337245,
+      "readback_ms": 34.93847994832322,
+      "pause_ms": 51.280557934660465,
+      "correct_candidates": 32,
+      "vote": "A",
+      "answers": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    "cross": {
+      "write_ms": 13.250524003524333,
+      "readback_ms": 33.24418800184503,
+      "pause_ms": 46.494712005369365,
+      "correct_candidates": 32,
+      "vote": "A",
+      "answers": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    }
+  },
+  {
+    "index": 19,
+    "dataset": "CommonsenseQA",
+    "question_id": "2729d8502208c25d8e9293cd4e8ecbb5",
+    "gold": "C",
+    "fixed8": false,
+    "long_pauses": true,
+    "native": {
+      "write_ms": 21.805754047818482,
+      "readback_ms": 39.1264779609628,
+      "pause_ms": 60.932232008781284,
+      "correct_candidates": 32,
+      "vote": "C",
+      "answers": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+    },
+    "independent": {
+      "write_ms": 14.929303957615048,
+      "readback_ms": 34.798643027897924,
+      "pause_ms": 49.72794698551297,
+      "correct_candidates": 32,
+      "vote": "C",
+      "answers": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+    },
+    "cross": {
+      "write_ms": 13.239924039226025,
+      "readback_ms": 33.205921994522214,
+      "pause_ms": 46.44584603374824,
+      "correct_candidates": 32,
+      "vote": "C",
+      "answers": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+    }
+  },
+  {
+    "index": 20,
+    "dataset": "LogiQA",
+    "question_id": "200",
+    "gold": "A",
+    "fixed8": false,
+    "long_pauses": true,
+    "native": {
+      "write_ms": 21.69254602631554,
+      "readback_ms": 39.11631304072216,
+      "pause_ms": 60.8088590670377,
+      "correct_candidates": 31,
+      "vote": "A",
+      "answers": "AAAAAAAAAAAAAAAAAAAAAABAAAAAAAAA"
+    },
+    "independent": {
+      "write_ms": 15.024252992589027,
+      "readback_ms": 35.00166500452906,
+      "pause_ms": 50.025917997118086,
+      "correct_candidates": 30,
+      "vote": "A",
+      "answers": "AAAAAAAAAAAAAAAAAAAAAABAAAAABAAA"
+    },
+    "cross": {
+      "write_ms": 13.24191497405991,
+      "readback_ms": 33.2049080170691,
+      "pause_ms": 46.44682299112901,
+      "correct_candidates": 31,
+      "vote": "A",
+      "answers": "AAAAAAAAAAAAAAAAAAAAAABAAAAAAAAA"
+    }
+  },
+  {
+    "index": 21,
+    "dataset": "OpenBookQA",
+    "question_id": "7-244",
+    "gold": "A",
+    "fixed8": false,
+    "long_pauses": true,
+    "native": {
+      "write_ms": 21.66912000393495,
+      "readback_ms": 39.33937399415299,
+      "pause_ms": 61.00849399808794,
+      "correct_candidates": 32,
+      "vote": "A",
+      "answers": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    "independent": {
+      "write_ms": 15.540100983344018,
+      "readback_ms": 34.80294800829142,
+      "pause_ms": 50.34304899163544,
+      "correct_candidates": 32,
+      "vote": "A",
+      "answers": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    "cross": {
+      "write_ms": 13.283648004289716,
+      "readback_ms": 33.1675480119884,
+      "pause_ms": 46.45119601627812,
+      "correct_candidates": 32,
+      "vote": "A",
+      "answers": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    }
+  },
+  {
+    "index": 22,
+    "dataset": "CommonsenseQA",
+    "question_id": "15556e26feaa5a8a29c9f30896e535d4",
+    "gold": "A",
+    "fixed8": false,
+    "long_pauses": true,
+    "native": {
+      "write_ms": 22.13748003123328,
+      "readback_ms": 40.040205989498645,
+      "pause_ms": 62.177686020731926,
+      "correct_candidates": 23,
+      "vote": "A",
+      "answers": "AAAAAACAAAAAAAACCACAAAAACACACACC"
+    },
+    "independent": {
+      "write_ms": 16.08903898159042,
+      "readback_ms": 34.839756961446255,
+      "pause_ms": 50.928795943036675,
+      "correct_candidates": 25,
+      "vote": "A",
+      "answers": "AAAAAACAAAAAAAACAACAAAAACAAACACC"
+    },
+    "cross": {
+      "write_ms": 13.199776003602892,
+      "readback_ms": 33.211714995559305,
+      "pause_ms": 46.4114909991622,
+      "correct_candidates": 25,
+      "vote": "A",
+      "answers": "CAAAAAAAAAAAAAACCACAAAAAAAAACACC"
+    }
+  },
+  {
+    "index": 23,
+    "dataset": "LogiQA",
+    "question_id": "317",
+    "gold": "D",
+    "fixed8": false,
+    "long_pauses": true,
+    "native": {
+      "write_ms": 21.72955998685211,
+      "readback_ms": 39.12792995106429,
+      "pause_ms": 60.8574899379164,
+      "correct_candidates": 30,
+      "vote": "D",
+      "answers": "DDDDDDDDDDDDDDDDDDDADADDDDDDDDDD"
+    },
+    "independent": {
+      "write_ms": 15.693870023824275,
+      "readback_ms": 35.080353962257504,
+      "pause_ms": 50.77422398608178,
+      "correct_candidates": 30,
+      "vote": "D",
+      "answers": "DDDDDADDDDDDDDDDADDDDDDDDDDDDDDD"
+    },
+    "cross": {
+      "write_ms": 14.06429597409442,
+      "readback_ms": 33.99519098456949,
+      "pause_ms": 48.05948695866391,
+      "correct_candidates": 31,
+      "vote": "D",
+      "answers": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDAD"
+    }
+  },
+  {
+    "index": 24,
+    "dataset": "OpenBookQA",
+    "question_id": "7-891",
+    "gold": "D",
+    "fixed8": false,
+    "long_pauses": false,
+    "native": {
+      "write_ms": 21.844682982191443,
+      "readback_ms": 39.182818960398436,
+      "pause_ms": 61.02750194258988,
+      "correct_candidates": 32,
+      "vote": "D",
+      "answers": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"
+    },
+    "independent": {
+      "write_ms": 15.91620803810656,
+      "readback_ms": 35.126772010698915,
+      "pause_ms": 51.042980048805475,
+      "correct_candidates": 30,
+      "vote": "D",
+      "answers": "DDDDDDDDDDDDDCDDDDDDDDDDDDDDADDD"
+    },
+    "cross": {
+      "write_ms": 13.392038003075868,
+      "readback_ms": 33.40020799078047,
+      "pause_ms": 46.79224599385634,
+      "correct_candidates": 32,
+      "vote": "D",
+      "answers": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"
+    }
+  },
+  {
+    "index": 25,
+    "dataset": "CommonsenseQA",
+    "question_id": "7792b2c6518ecf9775efba6d41253312",
+    "gold": "B",
+    "fixed8": false,
+    "long_pauses": false,
+    "native": {
+      "write_ms": 21.903264976572245,
+      "readback_ms": 39.38517800997943,
+      "pause_ms": 61.28844298655167,
+      "correct_candidates": 30,
+      "vote": "B",
+      "answers": "BBABBBBBBBABBBBBBBBBBBBBBBBBBBBB"
+    },
+    "independent": {
+      "write_ms": 15.724544995464385,
+      "readback_ms": 35.317628004122525,
+      "pause_ms": 51.04217299958691,
+      "correct_candidates": 28,
+      "vote": "B",
+      "answers": "BBBBABBBBBAABBBBBBBBBBABBBBBBBBB"
+    },
+    "cross": {
+      "write_ms": 13.649907021317631,
+      "readback_ms": 33.33404799923301,
+      "pause_ms": 46.98395502055064,
+      "correct_candidates": 31,
+      "vote": "B",
+      "answers": "BBBBBBBBBBABBBBBBBBBBBBBBBBBBBBB"
+    }
+  },
+  {
+    "index": 26,
+    "dataset": "LogiQA",
+    "question_id": "535",
+    "gold": "C",
+    "fixed8": false,
+    "long_pauses": false,
+    "native": {
+      "write_ms": 21.784709999337792,
+      "readback_ms": 39.37105898512527,
+      "pause_ms": 61.155768984463066,
+      "correct_candidates": 28,
+      "vote": "C",
+      "answers": "CCCACCCCCCCCCCCCCCCCCBCCCCCBCCBC"
+    },
+    "independent": {
+      "write_ms": 16.265526006463915,
+      "readback_ms": 34.87107501132414,
+      "pause_ms": 51.13660101778805,
+      "correct_candidates": 29,
+      "vote": "C",
+      "answers": "CCCCCCCCCCCCCCBBCCCCCCCCCCCCCBCC"
+    },
+    "cross": {
+      "write_ms": 13.22259398875758,
+      "readback_ms": 33.43471500556916,
+      "pause_ms": 46.65730899432674,
+      "correct_candidates": 27,
+      "vote": "C",
+      "answers": "CCCACCCCCCCCCCCCCCCCCCCCBCCBCBBC"
+    }
+  },
+  {
+    "index": 27,
+    "dataset": "OpenBookQA",
+    "question_id": "9-368",
+    "gold": "C",
+    "fixed8": false,
+    "long_pauses": false,
+    "native": {
+      "write_ms": 21.731330023612827,
+      "readback_ms": 39.13911001291126,
+      "pause_ms": 60.87044003652409,
+      "correct_candidates": 31,
+      "vote": "C",
+      "answers": "CCCCCCCCCCCCCCCCCCCCCCCCCCCDCCCC"
+    },
+    "independent": {
+      "write_ms": 15.757903980556875,
+      "readback_ms": 35.32875602832064,
+      "pause_ms": 51.086660008877516,
+      "correct_candidates": 32,
+      "vote": "C",
+      "answers": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+    },
+    "cross": {
+      "write_ms": 13.912428985349834,
+      "readback_ms": 33.21449301438406,
+      "pause_ms": 47.126921999733895,
+      "correct_candidates": 31,
+      "vote": "C",
+      "answers": "CCCCCCCCCCCCCCCCCCCCCCCCCCCDCCCC"
+    }
+  },
+  {
+    "index": 28,
+    "dataset": "CommonsenseQA",
+    "question_id": "b6b66d4519a84b8331ea55f84767e9df",
+    "gold": "A",
+    "fixed8": false,
+    "long_pauses": false,
+    "native": {
+      "write_ms": 22.19192002667114,
+      "readback_ms": 39.60637398995459,
+      "pause_ms": 61.79829401662573,
+      "correct_candidates": 32,
+      "vote": "A",
+      "answers": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    "independent": {
+      "write_ms": 15.860177983995527,
+      "readback_ms": 35.09274101816118,
+      "pause_ms": 50.952919002156705,
+      "correct_candidates": 32,
+      "vote": "A",
+      "answers": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    "cross": {
+      "write_ms": 13.260372972581536,
+      "readback_ms": 33.55271398322657,
+      "pause_ms": 46.8130869558081,
+      "correct_candidates": 32,
+      "vote": "A",
+      "answers": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    }
+  },
+  {
+    "index": 29,
+    "dataset": "LogiQA",
+    "question_id": "58",
+    "gold": "D",
+    "fixed8": false,
+    "long_pauses": false,
+    "native": {
+      "write_ms": 21.8719249824062,
+      "readback_ms": 39.81131303589791,
+      "pause_ms": 61.68323801830411,
+      "correct_candidates": 32,
+      "vote": "D",
+      "answers": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"
+    },
+    "independent": {
+      "write_ms": 14.993618009611964,
+      "readback_ms": 34.80085398769006,
+      "pause_ms": 49.794471997302026,
+      "correct_candidates": 32,
+      "vote": "D",
+      "answers": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"
+    },
+    "cross": {
+      "write_ms": 13.503269001375884,
+      "readback_ms": 33.20162498857826,
+      "pause_ms": 46.704893989954144,
+      "correct_candidates": 32,
+      "vote": "D",
+      "answers": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"
+    }
+  },
+  {
+    "index": 30,
+    "dataset": "OpenBookQA",
+    "question_id": "7-1132",
+    "gold": "A",
+    "fixed8": false,
+    "long_pauses": false,
+    "native": {
+      "write_ms": 22.092719038482755,
+      "readback_ms": 39.122593007050455,
+      "pause_ms": 61.21531204553321,
+      "correct_candidates": 30,
+      "vote": "A",
+      "answers": "DAAAAAAAAACAAAAAAAAAAAAAAAAAAAAA"
+    },
+    "independent": {
+      "write_ms": 15.691378968767822,
+      "readback_ms": 35.15350597444922,
+      "pause_ms": 50.84488494321704,
+      "correct_candidates": 27,
+      "vote": "A",
+      "answers": "DAACAAAAAAAAAAAADAACAAAAAAAAAAAC"
+    },
+    "cross": {
+      "write_ms": 13.21676600491628,
+      "readback_ms": 33.47324801143259,
+      "pause_ms": 46.69001401634887,
+      "correct_candidates": 27,
+      "vote": "A",
+      "answers": "DAAAAAAADACAACAAAAAAAAAAAAAAAAAC"
+    }
+  },
+  {
+    "index": 31,
+    "dataset": "CommonsenseQA",
+    "question_id": "63cf1adb5fe302b9867ead8bc8103d0b",
+    "gold": "D",
+    "fixed8": false,
+    "long_pauses": false,
+    "native": {
+      "write_ms": 21.614857017993927,
+      "readback_ms": 39.098273031413555,
+      "pause_ms": 60.71313004940748,
+      "correct_candidates": 21,
+      "vote": "D",
+      "answers": "EEDDDEDDDDDDDEEDEDDDEEDEEEDDDDDD"
+    },
+    "independent": {
+      "write_ms": 15.754714026115835,
+      "readback_ms": 34.819721011444926,
+      "pause_ms": 50.57443503756076,
+      "correct_candidates": 24,
+      "vote": "D",
+      "answers": "DDDDDDDDCDDDDEEDDDDDEEEEEDDDDDDD"
+    },
+    "cross": {
+      "write_ms": 13.178561988752335,
+      "readback_ms": 33.26521901180968,
+      "pause_ms": 46.44378100056201,
+      "correct_candidates": 21,
+      "vote": "D",
+      "answers": "EDDDDDDDDDDDDEEDDDCDEEDEEEEDEDDD"
+    }
+  },
+  {
+    "index": 32,
+    "dataset": "LogiQA",
+    "question_id": "97",
+    "gold": "A",
+    "fixed8": false,
+    "long_pauses": false,
+    "native": {
+      "write_ms": 21.804167015943676,
+      "readback_ms": 39.243554987479,
+      "pause_ms": 61.04772200342268,
+      "correct_candidates": 32,
+      "vote": "A",
+      "answers": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    "independent": {
+      "write_ms": 15.742418996524066,
+      "readback_ms": 34.822750953026116,
+      "pause_ms": 50.56516994955018,
+      "correct_candidates": 32,
+      "vote": "A",
+      "answers": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    "cross": {
+      "write_ms": 13.191611040383577,
+      "readback_ms": 33.26594003010541,
+      "pause_ms": 46.45755107048899,
+      "correct_candidates": 30,
+      "vote": "A",
+      "answers": "AAAAAAAAAAAAAAAAAAAAAAABAAAAABAA"
+    }
+  },
+  {
+    "index": 33,
+    "dataset": "OpenBookQA",
+    "question_id": "7-685",
+    "gold": "B",
+    "fixed8": false,
+    "long_pauses": false,
+    "native": {
+      "write_ms": 21.74254902638495,
+      "readback_ms": 39.09281897358596,
+      "pause_ms": 60.83536799997091,
+      "correct_candidates": 10,
+      "vote": "B",
+      "answers": "ABCACCACAADDBCDDABDABDCBBBBDABCB"
+    },
+    "independent": {
+      "write_ms": 15.797987987753004,
+      "readback_ms": 34.862606960814446,
+      "pause_ms": 50.66059494856745,
+      "correct_candidates": 9,
+      "vote": "C",
+      "answers": "BBCACCAAAACDBCCDCACCBCCBABBCABCB"
+    },
+    "cross": {
+      "write_ms": 13.250388961751014,
+      "readback_ms": 33.28237897949293,
+      "pause_ms": 46.53276794124395,
+      "correct_candidates": 10,
+      "vote": "A",
+      "answers": "ABCACAAAAADDBCDDBBDABCCBABBCABCB"
+    }
+  },
+  {
+    "index": 34,
+    "dataset": "CommonsenseQA",
+    "question_id": "ddd606743cf71679438a85280f64593a",
+    "gold": "A",
+    "fixed8": false,
+    "long_pauses": false,
+    "native": {
+      "write_ms": 21.705396997276694,
+      "readback_ms": 39.22518697800115,
+      "pause_ms": 60.93058397527784,
+      "correct_candidates": 32,
+      "vote": "A",
+      "answers": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    "independent": {
+      "write_ms": 15.047452005092055,
+      "readback_ms": 34.964868042152375,
+      "pause_ms": 50.01232004724443,
+      "correct_candidates": 31,
+      "vote": "A",
+      "answers": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC"
+    },
+    "cross": {
+      "write_ms": 13.121314987074584,
+      "readback_ms": 33.21174799930304,
+      "pause_ms": 46.33306298637763,
+      "correct_candidates": 31,
+      "vote": "A",
+      "answers": "AAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAA"
+    }
+  },
+  {
+    "index": 35,
+    "dataset": "LogiQA",
+    "question_id": "418",
+    "gold": "C",
+    "fixed8": false,
+    "long_pauses": false,
+    "native": {
+      "write_ms": 22.468921961262822,
+      "readback_ms": 40.63897498417646,
+      "pause_ms": 63.10789694543928,
+      "correct_candidates": 12,
+      "vote": "A",
+      "answers": "ADCAACAACCAACAAACDAACDACCCACCADA"
+    },
+    "independent": {
+      "write_ms": 15.824989008251578,
+      "readback_ms": 34.84195499913767,
+      "pause_ms": 50.66694400738925,
+      "correct_candidates": 5,
+      "vote": "A",
+      "answers": "DADACAAADCABDAAAAADAADAACADDCCAA"
+    },
+    "cross": {
+      "write_ms": 13.314272975549102,
+      "readback_ms": 33.51321700029075,
+      "pause_ms": 46.82748997583985,
+      "correct_candidates": 9,
+      "vote": "A",
+      "answers": "BACACCADACCACAAAACAAADAAAAACACDA"
+    }
+  },
+  {
+    "index": 36,
+    "dataset": "OpenBookQA",
+    "question_id": "9-416",
+    "gold": "D",
+    "fixed8": false,
+    "long_pauses": false,
+    "native": {
+      "write_ms": 21.99817099608481,
+      "readback_ms": 39.21293403254822,
+      "pause_ms": 61.21110502863303,
+      "correct_candidates": 27,
+      "vote": "D",
+      "answers": "DBDDDDCDBDDDDDDDADDDDDDDDDDDDDAD"
+    },
+    "independent": {
+      "write_ms": 15.959042008034885,
+      "readback_ms": 35.24161101086065,
+      "pause_ms": 51.20065301889554,
+      "correct_candidates": 29,
+      "vote": "D",
+      "answers": "DDDDDDBDBDDDDDDDCDDDDDDDDDDDDDDD"
+    },
+    "cross": {
+      "write_ms": 13.28629394993186,
+      "readback_ms": 33.545496000442654,
+      "pause_ms": 46.831789950374514,
+      "correct_candidates": 29,
+      "vote": "D",
+      "answers": "DBDDDDCDDDDDDDDDBDDDDDDDDDDDDDDD"
+    }
+  },
+  {
+    "index": 37,
+    "dataset": "CommonsenseQA",
+    "question_id": "aead08289ca9abfcd169f935ea228ee5",
+    "gold": "D",
+    "fixed8": false,
+    "long_pauses": false,
+    "native": {
+      "write_ms": 21.559613989666104,
+      "readback_ms": 39.10888696555048,
+      "pause_ms": 60.66850095521659,
+      "correct_candidates": 31,
+      "vote": "D",
+      "answers": "DDDDDDDDDDDDDADDDDDDDDDDDDDDDDDD"
+    },
+    "independent": {
+      "write_ms": 15.652314003091305,
+      "readback_ms": 34.84999103238806,
+      "pause_ms": 50.50230503547937,
+      "correct_candidates": 32,
+      "vote": "D",
+      "answers": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"
+    },
+    "cross": {
+      "write_ms": 13.365942984819412,
+      "readback_ms": 33.391103032045066,
+      "pause_ms": 46.75704601686448,
+      "correct_candidates": 31,
+      "vote": "D",
+      "answers": "DDDDDDDDDDDDDADDDDDDDDDDDDDDDDDD"
+    }
+  },
+  {
+    "index": 38,
+    "dataset": "LogiQA",
+    "question_id": "404",
+    "gold": "C",
+    "fixed8": false,
+    "long_pauses": false,
+    "native": {
+      "write_ms": 21.572245052084327,
+      "readback_ms": 39.13166397251189,
+      "pause_ms": 60.703909024596214,
+      "correct_candidates": 32,
+      "vote": "C",
+      "answers": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+    },
+    "independent": {
+      "write_ms": 15.730327984783798,
+      "readback_ms": 34.80963298352435,
+      "pause_ms": 50.53996096830815,
+      "correct_candidates": 32,
+      "vote": "C",
+      "answers": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+    },
+    "cross": {
+      "write_ms": 13.139150978531688,
+      "readback_ms": 33.17229903768748,
+      "pause_ms": 46.31145001621917,
+      "correct_candidates": 32,
+      "vote": "C",
+      "answers": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+    }
+  },
+  {
+    "index": 39,
+    "dataset": "OpenBookQA",
+    "question_id": "229",
+    "gold": "D",
+    "fixed8": false,
+    "long_pauses": false,
+    "native": {
+      "write_ms": 21.575439954176545,
+      "readback_ms": 39.15761201642454,
+      "pause_ms": 60.73305197060108,
+      "correct_candidates": 30,
+      "vote": "D",
+      "answers": "ADDDDDDDDDDDDDDDDBDDDDDDDDDDDDDD"
+    },
+    "independent": {
+      "write_ms": 15.19700197968632,
+      "readback_ms": 36.01504402467981,
+      "pause_ms": 51.21204600436613,
+      "correct_candidates": 31,
+      "vote": "D",
+      "answers": "ADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"
+    },
+    "cross": {
+      "write_ms": 13.660704018548131,
+      "readback_ms": 33.751648967154324,
+      "pause_ms": 47.412352985702455,
+      "correct_candidates": 29,
+      "vote": "D",
+      "answers": "ADDDDDDDDDDDDDBDDBDDDDDDDDDDDDDD"
+    }
+  },
+  {
+    "index": 40,
+    "dataset": "CommonsenseQA",
+    "question_id": "952cf4b2f7a434b2eeae9f4c7ed89c0a",
+    "gold": "E",
+    "fixed8": false,
+    "long_pauses": false,
+    "native": {
+      "write_ms": 21.423419995699078,
+      "readback_ms": 39.36932299984619,
+      "pause_ms": 60.79274299554527,
+      "correct_candidates": 30,
+      "vote": "E",
+      "answers": "BEEEEEEEEEEEEEEEBEEEEEEEEEEEEEEE"
+    },
+    "independent": {
+      "write_ms": 16.783773025963455,
+      "readback_ms": 36.56296100234613,
+      "pause_ms": 53.346734028309584,
+      "correct_candidates": 30,
+      "vote": "E",
+      "answers": "BEEEEEEEEEEEBEEEEEEEEEEEEEEEEEEE"
+    },
+    "cross": {
+      "write_ms": 13.303795014508069,
+      "readback_ms": 33.26807095436379,
+      "pause_ms": 46.57186596887186,
+      "correct_candidates": 31,
+      "vote": "E",
+      "answers": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEBEE"
+    }
+  },
+  {
+    "index": 41,
+    "dataset": "LogiQA",
+    "question_id": "115",
+    "gold": "D",
+    "fixed8": false,
+    "long_pauses": false,
+    "native": {
+      "write_ms": 21.78370300680399,
+      "readback_ms": 39.09434995148331,
+      "pause_ms": 60.8780529582873,
+      "correct_candidates": 32,
+      "vote": "D",
+      "answers": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"
+    },
+    "independent": {
+      "write_ms": 15.243390982504934,
+      "readback_ms": 34.82092701597139,
+      "pause_ms": 50.06431799847633,
+      "correct_candidates": 32,
+      "vote": "D",
+      "answers": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"
+    },
+    "cross": {
+      "write_ms": 13.436298992019147,
+      "readback_ms": 33.499244949780405,
+      "pause_ms": 46.93554394179955,
+      "correct_candidates": 32,
+      "vote": "D",
+      "answers": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"
+    }
+  },
+  {
+    "index": 42,
+    "dataset": "OpenBookQA",
+    "question_id": "1508",
+    "gold": "B",
+    "fixed8": false,
+    "long_pauses": false,
+    "native": {
+      "write_ms": 21.61867404356599,
+      "readback_ms": 39.108910015784204,
+      "pause_ms": 60.72758405935019,
+      "correct_candidates": 32,
+      "vote": "B",
+      "answers": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+    },
+    "independent": {
+      "write_ms": 15.763400995638222,
+      "readback_ms": 34.8604119499214,
+      "pause_ms": 50.62381294555962,
+      "correct_candidates": 31,
+      "vote": "B",
+      "answers": "BBBBBBBBBBBBBBBABBBBBBBBBBBBBBBB"
+    },
+    "cross": {
+      "write_ms": 13.516195002011955,
+      "readback_ms": 33.4904640330933,
+      "pause_ms": 47.00665903510526,
+      "correct_candidates": 30,
+      "vote": "B",
+      "answers": "BBBBBBBBBBBBBBBABBBABBBBBBBBBBBB"
+    }
+  },
+  {
+    "index": 43,
+    "dataset": "CommonsenseQA",
+    "question_id": "9a544e9f4847c41a15fdf47ae7b98d8a",
+    "gold": "B",
+    "fixed8": false,
+    "long_pauses": false,
+    "native": {
+      "write_ms": 21.92751399707049,
+      "readback_ms": 39.12460396531969,
+      "pause_ms": 61.052117962390184,
+      "correct_candidates": 29,
+      "vote": "B",
+      "answers": "BBBBABBBBBBBBBBBBBBBEBBBBBBBBBDB"
+    },
+    "independent": {
+      "write_ms": 15.415424015372992,
+      "readback_ms": 35.309867991600186,
+      "pause_ms": 50.72529200697318,
+      "correct_candidates": 29,
+      "vote": "B",
+      "answers": "BBBBBBBBBBBBBBEBBBBDBBBBBBBBBBEB"
+    },
+    "cross": {
+      "write_ms": 13.304426043760031,
+      "readback_ms": 33.21890998631716,
+      "pause_ms": 46.52333603007719,
+      "correct_candidates": 30,
+      "vote": "B",
+      "answers": "BBBBABBBBBBBBBBBBBBBBBBBBBBBBBEB"
+    }
+  },
+  {
+    "index": 44,
+    "dataset": "LogiQA",
+    "question_id": "566",
+    "gold": "C",
+    "fixed8": false,
+    "long_pauses": false,
+    "native": {
+      "write_ms": 21.911235991865396,
+      "readback_ms": 39.29892502492294,
+      "pause_ms": 61.210161016788334,
+      "correct_candidates": 32,
+      "vote": "C",
+      "answers": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+    },
+    "independent": {
+      "write_ms": 15.683058998547494,
+      "readback_ms": 34.80265999678522,
+      "pause_ms": 50.48571899533272,
+      "correct_candidates": 32,
+      "vote": "C",
+      "answers": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+    },
+    "cross": {
+      "write_ms": 13.229057018179446,
+      "readback_ms": 33.252444001846015,
+      "pause_ms": 46.48150102002546,
+      "correct_candidates": 32,
+      "vote": "C",
+      "answers": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+    }
+  },
+  {
+    "index": 45,
+    "dataset": "OpenBookQA",
+    "question_id": "395",
+    "gold": "D",
+    "fixed8": false,
+    "long_pauses": false,
+    "native": {
+      "write_ms": 21.664133993908763,
+      "readback_ms": 39.51460204552859,
+      "pause_ms": 61.178736039437354,
+      "correct_candidates": 32,
+      "vote": "D",
+      "answers": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"
+    },
+    "independent": {
+      "write_ms": 15.514686005190015,
+      "readback_ms": 34.859856008552015,
+      "pause_ms": 50.37454201374203,
+      "correct_candidates": 32,
+      "vote": "D",
+      "answers": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"
+    },
+    "cross": {
+      "write_ms": 13.23491003131494,
+      "readback_ms": 33.30826200544834,
+      "pause_ms": 46.54317203676328,
+      "correct_candidates": 32,
+      "vote": "D",
+      "answers": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"
+    }
+  },
+  {
+    "index": 46,
+    "dataset": "CommonsenseQA",
+    "question_id": "f1c2e37abf17d9e4ad16eb40f966c79f",
+    "gold": "E",
+    "fixed8": false,
+    "long_pauses": false,
+    "native": {
+      "write_ms": 22.460069973021746,
+      "readback_ms": 39.52382900752127,
+      "pause_ms": 61.98389898054302,
+      "correct_candidates": 32,
+      "vote": "E",
+      "answers": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+    },
+    "independent": {
+      "write_ms": 15.782603994011879,
+      "readback_ms": 35.324587021023035,
+      "pause_ms": 51.107191015034914,
+      "correct_candidates": 30,
+      "vote": "E",
+      "answers": "EEEEEEEEDEEEEEEEEEEEEEEEEEEEEEED"
+    },
+    "cross": {
+      "write_ms": 13.514459016732872,
+      "readback_ms": 33.85140502359718,
+      "pause_ms": 47.36586404033005,
+      "correct_candidates": 32,
+      "vote": "E",
+      "answers": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+    }
+  },
+  {
+    "index": 47,
+    "dataset": "LogiQA",
+    "question_id": "5",
+    "gold": "B",
+    "fixed8": false,
+    "long_pauses": false,
+    "native": {
+      "write_ms": 21.927708003204316,
+      "readback_ms": 39.19588896678761,
+      "pause_ms": 61.12359696999192,
+      "correct_candidates": 31,
+      "vote": "B",
+      "answers": "BBBBBBBBBBBBBCBBBBBBBBBBBBBBBBBB"
+    },
+    "independent": {
+      "write_ms": 15.221788024064153,
+      "readback_ms": 35.04032304044813,
+      "pause_ms": 50.26211106451228,
+      "correct_candidates": 25,
+      "vote": "B",
+      "answers": "CBBCBBBBBBBBBCBBBCBBBBBCBBCBCBBB"
+    },
+    "cross": {
+      "write_ms": 13.505443988833576,
+      "readback_ms": 33.29641500022262,
+      "pause_ms": 46.8018589890562,
+      "correct_candidates": 32,
+      "vote": "B",
+      "answers": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+    }
+  },
+  {
+    "index": 48,
+    "dataset": "OpenBookQA",
+    "question_id": "9-597",
+    "gold": "B",
+    "fixed8": false,
+    "long_pauses": false,
+    "native": {
+      "write_ms": 21.838460001163185,
+      "readback_ms": 39.600199030246586,
+      "pause_ms": 61.43865903140977,
+      "correct_candidates": 31,
+      "vote": "B",
+      "answers": "BBBBBBBBBBBBBBBBCBBBBBBBBBBBBBBB"
+    },
+    "independent": {
+      "write_ms": 15.258452040143311,
+      "readback_ms": 36.37988702394068,
+      "pause_ms": 51.63833906408399,
+      "correct_candidates": 31,
+      "vote": "B",
+      "answers": "BBBBBBBBBBBBBBBBCBBBBBBBBBBBBBBB"
+    },
+    "cross": {
+      "write_ms": 13.185133982915431,
+      "readback_ms": 33.200500009115785,
+      "pause_ms": 46.38563399203122,
+      "correct_candidates": 31,
+      "vote": "B",
+      "answers": "BBBBBBBBBBBBBBBBCBBBBBBBBBBBBBBB"
+    }
+  },
+  {
+    "index": 49,
+    "dataset": "CommonsenseQA",
+    "question_id": "925232b4c9bba945a38ac7ef0f15f8d0",
+    "gold": "C",
+    "fixed8": false,
+    "long_pauses": false,
+    "native": {
+      "write_ms": 22.532404982484877,
+      "readback_ms": 41.238675999920815,
+      "pause_ms": 63.77108098240569,
+      "correct_candidates": 32,
+      "vote": "C",
+      "answers": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+    },
+    "independent": {
+      "write_ms": 15.13815700309351,
+      "readback_ms": 35.01170501112938,
+      "pause_ms": 50.14986201422289,
+      "correct_candidates": 32,
+      "vote": "C",
+      "answers": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+    },
+    "cross": {
+      "write_ms": 13.315998949110508,
+      "readback_ms": 33.39198901085183,
+      "pause_ms": 46.70798795996234,
+      "correct_candidates": 32,
+      "vote": "C",
+      "answers": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+    }
+  },
+  {
+    "index": 50,
+    "dataset": "LogiQA",
+    "question_id": "572",
+    "gold": "A",
+    "fixed8": false,
+    "long_pauses": false,
+    "native": {
+      "write_ms": 21.935369994025677,
+      "readback_ms": 39.517039025668055,
+      "pause_ms": 61.45240901969373,
+      "correct_candidates": 32,
+      "vote": "A",
+      "answers": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    "independent": {
+      "write_ms": 15.126353013329208,
+      "readback_ms": 35.010241030249745,
+      "pause_ms": 50.13659404357895,
+      "correct_candidates": 32,
+      "vote": "A",
+      "answers": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    "cross": {
+      "write_ms": 13.387238956056535,
+      "readback_ms": 33.2935270271264,
+      "pause_ms": 46.68076598318294,
+      "correct_candidates": 32,
+      "vote": "A",
+      "answers": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    }
+  },
+  {
+    "index": 51,
+    "dataset": "OpenBookQA",
+    "question_id": "1998",
+    "gold": "B",
+    "fixed8": false,
+    "long_pauses": false,
+    "native": {
+      "write_ms": 21.787756006233394,
+      "readback_ms": 39.15743203833699,
+      "pause_ms": 60.945188044570386,
+      "correct_candidates": 31,
+      "vote": "B",
+      "answers": "BBBBBBBBBBBBBBBBBBBBBBBBDBBBBBBB"
+    },
+    "independent": {
+      "write_ms": 15.71486599277705,
+      "readback_ms": 35.308403021190315,
+      "pause_ms": 51.023269013967365,
+      "correct_candidates": 31,
+      "vote": "B",
+      "answers": "BBBBBBBBBBBBBBBBBBBBBBBBDBBBBBBB"
+    },
+    "cross": {
+      "write_ms": 13.104754965752363,
+      "readback_ms": 33.25135400518775,
+      "pause_ms": 46.35610897094011,
+      "correct_candidates": 32,
+      "vote": "B",
+      "answers": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+    }
+  },
+  {
+    "index": 52,
+    "dataset": "CommonsenseQA",
+    "question_id": "0a006d16d9042e0c170935e5fbf7f9af",
+    "gold": "E",
+    "fixed8": false,
+    "long_pauses": false,
+    "native": {
+      "write_ms": 21.89552702475339,
+      "readback_ms": 40.14064295915887,
+      "pause_ms": 62.03616998391226,
+      "correct_candidates": 25,
+      "vote": "E",
+      "answers": "EEAEEEEEEAAEEEEEEEEEEEECAEEEEEAC"
+    },
+    "independent": {
+      "write_ms": 15.971244021784514,
+      "readback_ms": 35.08038999279961,
+      "pause_ms": 51.051634014584124,
+      "correct_candidates": 23,
+      "vote": "E",
+      "answers": "EEAEEEEEAAAEEEEAEEEEEECEAEEEEEAC"
+    },
+    "cross": {
+      "write_ms": 13.249773997813463,
+      "readback_ms": 33.58051599934697,
+      "pause_ms": 46.830289997160435,
+      "correct_candidates": 25,
+      "vote": "E",
+      "answers": "EEAEEEEEAAAEEEEEEEEEEEECEEEEEEAC"
+    }
+  },
+  {
+    "index": 53,
+    "dataset": "LogiQA",
+    "question_id": "395",
+    "gold": "A",
+    "fixed8": false,
+    "long_pauses": false,
+    "native": {
+      "write_ms": 21.82096801698208,
+      "readback_ms": 39.41202600253746,
+      "pause_ms": 61.23299401951954,
+      "correct_candidates": 26,
+      "vote": "A",
+      "answers": "ADAAAAAAAADAAAAADAAAAADADAAAAADA"
+    },
+    "independent": {
+      "write_ms": 15.690031985286623,
+      "readback_ms": 34.80047598714009,
+      "pause_ms": 50.49050797242671,
+      "correct_candidates": 17,
+      "vote": "A",
+      "answers": "ADAADAADDDDBCAAAADADAADDAADAADAD"
+    },
+    "cross": {
+      "write_ms": 13.172297040000558,
+      "readback_ms": 33.17521803546697,
+      "pause_ms": 46.34751507546753,
+      "correct_candidates": 20,
+      "vote": "A",
+      "answers": "ADAAAADDDADADAAADADDAADADAADAAAA"
+    }
+  },
+  {
+    "index": 54,
+    "dataset": "OpenBookQA",
+    "question_id": "9-222",
+    "gold": "D",
+    "fixed8": false,
+    "long_pauses": false,
+    "native": {
+      "write_ms": 22.022508026566356,
+      "readback_ms": 39.68587098643184,
+      "pause_ms": 61.70837901299819,
+      "correct_candidates": 32,
+      "vote": "D",
+      "answers": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"
+    },
+    "independent": {
+      "write_ms": 15.915077994577587,
+      "readback_ms": 34.8187200143002,
+      "pause_ms": 50.733798008877784,
+      "correct_candidates": 32,
+      "vote": "D",
+      "answers": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"
+    },
+    "cross": {
+      "write_ms": 13.188562006689608,
+      "readback_ms": 33.29125797608867,
+      "pause_ms": 46.47981998277828,
+      "correct_candidates": 32,
+      "vote": "D",
+      "answers": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"
+    }
+  },
+  {
+    "index": 55,
+    "dataset": "CommonsenseQA",
+    "question_id": "d3b145911a76fd6fbe9a23ab027be024",
+    "gold": "A",
+    "fixed8": false,
+    "long_pauses": false,
+    "native": {
+      "write_ms": 22.249429021030664,
+      "readback_ms": 39.35235203243792,
+      "pause_ms": 61.601781053468585,
+      "correct_candidates": 2,
+      "vote": "B",
+      "answers": "BBBBBBABBBBBBABBBBBBBBBBBBBBBBBB"
+    },
+    "independent": {
+      "write_ms": 15.131769992876798,
+      "readback_ms": 35.47966998303309,
+      "pause_ms": 50.61143997590989,
+      "correct_candidates": 3,
+      "vote": "B",
+      "answers": "ABBBBBBBBBBBBABBBBBBBBBABBBBBBBB"
+    },
+    "cross": {
+      "write_ms": 13.441663002595305,
+      "readback_ms": 33.74709596391767,
+      "pause_ms": 47.18875896651298,
+      "correct_candidates": 2,
+      "vote": "B",
+      "answers": "BBBBBBABBBBBBABBBBBBBBBBBBBBBBBB"
+    }
+  },
+  {
+    "index": 56,
+    "dataset": "LogiQA",
+    "question_id": "482",
+    "gold": "D",
+    "fixed8": false,
+    "long_pauses": false,
+    "native": {
+      "write_ms": 22.05344196408987,
+      "readback_ms": 39.829718007240444,
+      "pause_ms": 61.883159971330315,
+      "correct_candidates": 6,
+      "vote": "C",
+      "answers": "CCDCCCCCACCCBDBCCDCCCDBCDCCDBCCB"
+    },
+    "independent": {
+      "write_ms": 15.14427299844101,
+      "readback_ms": 36.15330095635727,
+      "pause_ms": 51.29757395479828,
+      "correct_candidates": 11,
+      "vote": "C",
+      "answers": "CDDDCCBCADBDBCBDDCBDCCBCDCDDCCBB"
+    },
+    "cross": {
+      "write_ms": 13.243027962744236,
+      "readback_ms": 33.41640601865947,
+      "pause_ms": 46.65943398140371,
+      "correct_candidates": 6,
+      "vote": "C",
+      "answers": "DCCCCDCCACCCBCBCDCCCDCBCCCDCBCDB"
+    }
+  },
+  {
+    "index": 57,
+    "dataset": "OpenBookQA",
+    "question_id": "7-435",
+    "gold": "C",
+    "fixed8": false,
+    "long_pauses": false,
+    "native": {
+      "write_ms": 21.532710001338273,
+      "readback_ms": 39.21883396105841,
+      "pause_ms": 60.75154396239668,
+      "correct_candidates": 32,
+      "vote": "C",
+      "answers": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+    },
+    "independent": {
+      "write_ms": 15.91904100496322,
+      "readback_ms": 35.17176600871608,
+      "pause_ms": 51.090807013679296,
+      "correct_candidates": 30,
+      "vote": "C",
+      "answers": "CACCCCCCCCCBCCCCCCCCCCCCCCCCCCCC"
+    },
+    "cross": {
+      "write_ms": 13.42358096735552,
+      "readback_ms": 33.27267203712836,
+      "pause_ms": 46.69625300448388,
+      "correct_candidates": 32,
+      "vote": "C",
+      "answers": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+    }
+  },
+  {
+    "index": 58,
+    "dataset": "CommonsenseQA",
+    "question_id": "095c5bc5fbaf12b384e9f7df47fdec16",
+    "gold": "C",
+    "fixed8": false,
+    "long_pauses": false,
+    "native": {
+      "write_ms": 21.971951995510608,
+      "readback_ms": 39.52530701644719,
+      "pause_ms": 61.497259011957794,
+      "correct_candidates": 32,
+      "vote": "C",
+      "answers": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+    },
+    "independent": {
+      "write_ms": 15.752222971059382,
+      "readback_ms": 34.72957399208099,
+      "pause_ms": 50.48179696314037,
+      "correct_candidates": 31,
+      "vote": "C",
+      "answers": "CCCCCCCCCCCCCCCCCCACCCCCCCCCCCCC"
+    },
+    "cross": {
+      "write_ms": 13.051671034190804,
+      "readback_ms": 33.171455026604235,
+      "pause_ms": 46.22312606079504,
+      "correct_candidates": 32,
+      "vote": "C",
+      "answers": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+    }
+  },
+  {
+    "index": 59,
+    "dataset": "LogiQA",
+    "question_id": "237",
+    "gold": "D",
+    "fixed8": false,
+    "long_pauses": false,
+    "native": {
+      "write_ms": 21.721847006119788,
+      "readback_ms": 39.188602997455746,
+      "pause_ms": 60.910450003575534,
+      "correct_candidates": 21,
+      "vote": "D",
+      "answers": "CDCCDDCCDCDDDCDDCCDDDDDDDDDCDDCD"
+    },
+    "independent": {
+      "write_ms": 14.843879966065288,
+      "readback_ms": 34.934158029500395,
+      "pause_ms": 49.77803799556568,
+      "correct_candidates": 16,
+      "vote": "C",
+      "answers": "DCCCCCCDDCCCDDDDCCDDCDDCDCDCDDCD"
+    },
+    "cross": {
+      "write_ms": 13.707428995985538,
+      "readback_ms": 33.79110398236662,
+      "pause_ms": 47.49853297835216,
+      "correct_candidates": 20,
+      "vote": "D",
+      "answers": "DCCDDDDCDCDDCDDDCDDDCDDDCCDDCDCC"
+    }
+  }
+]
