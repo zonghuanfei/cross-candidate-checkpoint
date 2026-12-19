@@ -1,6 +1,6 @@
 # Cross-Candidate Recurrent State Storage
 
-[中文说明](README.zh-CN.md)
+[中文说明](README.zh-CN.md) · [English manuscript (DOCX)](paper/Cross_English_Manuscript.docx)
 
 When several candidates branch from the same prompt, their recurrent states start from the same matrix. This codec takes a checkpoint when the candidates pause. At each matrix position it shares a quantization scale across candidates and stores a separate two-bit code for each one. A host archive can restore one candidate, a subset in request order, or the whole batch.
 

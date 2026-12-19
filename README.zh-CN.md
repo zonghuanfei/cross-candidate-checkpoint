@@ -1,6 +1,6 @@
 # Cross-Candidate Recurrent State Storage
 
-[English README](README.md)
+[English README](README.md) · [英文论文（Word）](paper/Cross_English_Manuscript.docx)
 
 同一道题同时生成多条候选答案时，各路的循环状态都从同一个起点分叉。本项目在暂停时给它们做一份存档。对状态矩阵的每个位置，把不同候选的变化量放在一起确定四个档位，每条候选用两位记录自己的档位。恢复某一路时，只读取它自己的编号和一份共享刻度。
 
