@@ -7,6 +7,7 @@ from statistics import mean, median
 from math import isclose
 
 from main60 import exports, paired, table1
+from table2_attribution import analyze as analyze_widths
 
 ROOT = Path(__file__).resolve().parents[1]
 MIB = 2**20
@@ -123,14 +124,14 @@ def build():
     by_dataset = {suite: paired_profile([j for j,r in matched["pace"].items() if r["suite"] == suite])
                   for suite in ("OpenBookQA","CommonsenseQA","LogiQA")}
     by_dataset["All"] = paired_profile(range(60))
+    attribution = analyze_widths(data)
     widths = {}
     for width in (16, 32, 128):
-        runs = select(data[f"width{width}"], b=width, keep=width)
-        ids = sorted({x["j"] for x in runs})
-        def timings(metric):
-            return [mean(median(r[metric] for r in select(runs, j=j, tag=tag))
-                         for j in ids) for tag in PAIR]
-        pause, e2e = timings("pause_ms"), timings("e2e_ms")
+        audit = attribution[str(width)]
+        ids = [q["question"] for q in audit["by_question"]]
+        means = audit["observed"]["mean_of_medians"]
+        pause = [means[tag]["pause_ms"] for tag in PAIR]
+        e2e = [means[tag]["e2e_ms"] for tag in PAIR]
         widths[width] = dict(pause_ms=pause, e2e_ms=e2e, questions=ids)
         tables[2].append([str(width), pair(pause, 1), f"{reduction(*pause):.2f}%",
                           pair([v / 1000 for v in e2e], 3), f"{reduction(*e2e):.2f}%"])
@@ -185,12 +186,12 @@ def build():
             tables[3].append([model, str(p), pair(times), f"{reduction(*times[:2]):.2f}%",
                               pair(values[t]["agreement"] for t in PAIR)])
     figures = load("figures/data/figure_data.json")
-    require(len({r["j"] for r in figures["paired"]}) == len(figures["paired"]) == 60, "Figure 4 cohort")
+    require(len({r["j"] for r in figures["paired"]}) == len(figures["paired"]) == 60, "Main paired cohort")
     for r in figures["paired"]:
         for tag, _ in methods:
             item = matched[tag][r["j"]]
-            require(r["suite"] == item["suite"] and r[tag] == item["pause_ms"], "Figure 4 paired observations")
-    require(figures["selective_restore"]==access, "Figure 5, single and full restore")
+            require(r["suite"] == item["suite"] and r[tag] == item["pause_ms"], "Main paired observations")
+    require(figures["selective_restore"]==access, "Single and full restore")
     lengths = {}
     for frame in figures["latency"]:
         p = frame["tokens"]
@@ -198,18 +199,18 @@ def build():
         for t in ("pace", "pacex", "row64"):
             rows = sorted([x for x in select(main, pause=p, tag=t, mode="free") if x["rank"] < 8],
                           key=lambda r: r["j"])
-            require([x["j"] for x in rows] == frame["questions"], "Figure 6 cohort")
+            require([x["j"] for x in rows] == frame["questions"], "Figure 3 cohort")
             for metric, series in frame["arms"][t].items():
-                require([x[metric] for x in rows] == series, f"Figure 6 {p} {t} {metric}")
+                require([x[metric] for x in rows] == series, f"Figure 3 {p} {t} {metric}")
             times.append(avg(rows))
-        require(isclose(reduction(*times[:2]), frame["cut"]), f"Figure 6 {p}")
+        require(isclose(reduction(*times[:2]), frame["cut"]), f"Figure 3 {p}")
         lengths[p] = dict(ms=dict(zip(("pace", "pacex", "row64"),times)), reduction=reduction(*times[:2]))
-    require(len(figures["ablation"]) == len(native) == 32, "Figure 3 cohort")
+    require(len(figures["ablation"]) == len(native) == 32, "Figure 4 cohort")
     for point in figures["ablation"]:
         for tag in ("dense", "row"):
             error, acc = ablation[tag][point["index"]]
             require(isclose(error, point[tag]["error_pct"]) and isclose(acc, point[tag]["agreement_pct"]),
-                    f"Figure 3 {point['index']} {tag}")
+                    f"Figure 4 {point['index']} {tag}")
     improved = sum(ablation["dense"][j][0] < ablation["row"][j][0] for j in native)
     eos = select(data["eos"], pause=513)
     writeback = {}
@@ -230,12 +231,16 @@ def build():
     grouping_effect = dict(agreement_gain_pp=mean(gains), improved_agreement=sum(g>0 for g in gains),
                            error_reduction_pct=reduction(*[mean(x[0] for x in ablation[tag].values())
                                                           for tag in ("row", "dense")]))
-    # The linked manuscript and the later six-figure layout report the same runs.
+    # Map the measurements to the table order and terminology in both manuscripts.
     dasc_names = {"Cross": "Cross", "DASC-NR (total)": "DASC · matched total",
                   "DASC-NR (host)": "DASC · matched host"}
     public_dasc = [[p, dasc_names[method], *values] for p, method, *values in tables[5]]
-    manuscript = [table1(items), tables[2], public_dasc, tables[4], tables[0], tables[3]]
-    return dict(tables=manuscript, revised_tables=tables, selective_restore=access, main_by_dataset=by_dataset, grouping_effect=grouping_effect, summary=detailed, widths=widths, length_subset=lengths,
+    table2 = []
+    for row in tables[2]:
+        reference = attribution[row[0]]["counterfactual"]["pause_only"]
+        table2.append([*row, f"{reference['reduction_pct']:.2f}%"])
+    manuscript = [table1(items), table2, public_dasc, tables[4], tables[0], tables[3]]
+    return dict(tables=manuscript, revised_tables=tables, selective_restore=access, main_by_dataset=by_dataset, grouping_effect=grouping_effect, summary=detailed, widths=widths, table2_attribution=attribution, length_subset=lengths,
                 improved=improved, eos513=[sum(r[f] for r in eos) for f in ("eos_paths", "candidate_count")],
                 writeback=writeback, fork_studies=forks)
 
@@ -256,9 +261,14 @@ def main():
     for row in result["tables"][0]:
         print(" | ".join(row))
     print("60 questions, 180 timed rows at token 81, 432 main records across all settings.")
-    print("All six manuscript tables and the six-table revision agree with the observations.")
-    print("Numerical inputs for the reconstruction, paired timing, restore and length plots agree.")
+    print("All six manuscript tables and the supplementary summaries agree with the observations.")
+    print("Table 2: width | pause (ms) | pause reduction | E2E (s) | observed E2E reduction | pause-only estimate")
+    for row in result["tables"][1]:
+        print(" | ".join(row))
+    print("Inputs for Figures 3 and 4, paired timings and restore measurements agree.")
     if args.out:
+        if args.out.resolve().is_relative_to((ROOT / "benchmarks").resolve()):
+            parser.error("Choose an output outside the benchmarks directory")
         args.out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 

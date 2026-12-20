@@ -1,6 +1,11 @@
 # Cross-Candidate Recurrent State Storage
 
-[English manuscript](https://github.com/zonghuanfei/cross-candidate-checkpoint/blob/main/paper/Cross_English_Manuscript.docx) · [中文说明](README.zh-CN.md) · [Codec](docs/codec.md) · [Reproduction guide](docs/REPRODUCIBILITY.md)
+[中文说明](README.zh-CN.md) · [Codec](docs/codec.md) · [Reproduction guide](docs/REPRODUCIBILITY.md)
+
+| Manuscript | Read | Edit |
+|---|---|---|
+| Joint Compression and Restoration of Recurrent States for Multi-Candidate Generation | [PDF](paper/Cross_English_Manuscript.pdf) | [Word](paper/Cross_English_Manuscript.docx) |
+| 面向多候选生成的循环状态联合压缩与恢复 | [PDF](paper/Cross_中文论文.pdf) | [Word](paper/Cross_中文论文.docx) |
 
 Cross saves the recurrent states of several continuations of one prompt. At each matrix coordinate it estimates a shared quantization grid across candidates, stores the centers and steps as rank-two factors, and packs two private bits per value. A checkpoint can restore individual candidates in any requested order.
 
@@ -19,17 +24,30 @@ Table 1 of *Joint Compression and Restoration of Recurrent States for Multi-Cand
 
 The same 60 questions also have an independent two-bit baseline (50.68 ms, 51 correct votes). Longer pauses use a 24-question subset. Fixed-history top-1 agreement uses 12 questions. The [six-question pilot](results/paired_32.json) is a separate timing run. Its filename refers to the candidate count. See [which questions enter each comparison](results/README.md).
 
+## Table 2 · Full-batch restoration
+
+Six questions were timed at token 81. Each row compares means of per-question medians. The last two columns estimate end-to-end reductions under different timing assumptions. Both use the measured PACE-4 end-to-end mean as the denominator.
+
+| Candidates | Measured pause reduction | Measured end-to-end reduction | Equal generation time | Pause savings only |
+|---:|---:|---:|---:|---:|
+| 16 | 17.10% | 0.30% | 0.28% | 0.30% |
+| 32 | 28.85% | 1.24% | 1.05% | 1.02% |
+| 128 | 40.49% | 4.48% | 2.71% | 2.69% |
+
+At 128 candidates, the pause saved 105.38 ms out of a measured 175.24 ms end-to-end difference. The two methods share the pre-pause decoder, so the 69.14 ms difference in generation time cannot be credited to the checkpoint format. Holding all other time at the PACE-4 baseline gives a **2.69%** end-to-end reduction attributable to the measured pause saving under that assumption. See the [calculation](docs/REPRODUCIBILITY.md#table-2-timing-attribution), [per-question results](analysis/table2_attribution.json) and [128-candidate measurements](benchmarks/width128/observations.json).
+
 ## Reproduce the results offline
 
 Use Python 3.10 or newer from the repository root. These commands use only the standard library.
 
 ```sh
 python tools/main60.py
+python tools/table2_attribution.py --out local_table2.json
 python tools/reproduce.py --out local_summary.json
 python figures/draw.py
 ```
 
-The first command prints the 60-question comparison. The second rebuilds all six tables from the observations and checks the numerical figure inputs. The third draws the six-figure revision in English and Chinese under `figures/rebuilt/`. The [table and figure map](docs/REPRODUCIBILITY.md) covers both manuscript layouts.
+These commands print Table 1, reconstruct the measured and modeled timings for Table 2, verify all six tables against the records, and draw the four manuscript figures as SVGs in `figures/rebuilt/en/` and `figures/rebuilt/zh/`. The [reproduction guide](docs/REPRODUCIBILITY.md) maps each table and figure to its inputs.
 
 ## Recover the question texts
 
@@ -58,7 +76,9 @@ The examples compare selective restoration with full recovery. For the folded PA
 | Directory | Contents |
 |---|---|
 | `candidate_checkpoint/` | NumPy reference, PACE adapter and Triton kernels |
-| `analysis/` | Recorded run sizes, both table layouts and reconstructed results |
+| `paper/` | English and Chinese manuscripts in PDF and Word formats |
+| `analysis/` | Run sizes, reference values, per-question timing contrasts and reconstructed results |
+| `figures/` | Source data and the bilingual SVG drawing script |
 | `results/` | Main comparison and separate six-question pilot |
 | `benchmarks/` | Per-question observations and model-specific trajectories |
 | `experiments/` | Recorded software versions, dataset revisions, decoder drivers and study scripts |

@@ -1,357 +1,255 @@
-"""Draw the six bilingual figures from the data shipped with Cross. Uses only the standard library."""
+"""Draw the four manuscript figures in English and Chinese as SVG files."""
 from pathlib import Path
 from xml.etree.ElementTree import Element, SubElement, ElementTree
 from statistics import mean
 import json, math
-BASE=Path(__file__).resolve().parent
-DATA=json.loads((BASE/'data/figure_data.json').read_text(encoding='utf8'))
-INK='#172C40';GRAY='#536376';HAIR='#BDCAD3';GRID='#DCE3E9';WHT='#FFFFFF'
-BLUE='#205A8C';ORANGE='#B45325';VIOLET='#684780';RED='#A33346'
-def elem(root,kind,**kw):
-    return SubElement(root,kind,{k.replace('_','-'):str(v) for k,v in kw.items()})
-class Canvas:
-    def __init__(self,lang,h,name):
-        self.lang=lang
-        self.svg=Element('svg',xmlns='http://www.w3.org/2000/svg',width='180mm',height=f'{.18*h:.3f}mm',viewBox=f'0 0 1000 {h}')
-        elem(self.svg,'title').text=name
-        self.box(0,0,1000,h,WHT)
-    def L(self,en,cn):return en if self.lang=='en' else cn
-    def t(self,x,y,s,z=17,c=INK,w=400,a='start',face=None):
-        face=face or ('Microsoft YaHei, Arial, sans-serif' if any('\u3400'<=v<='\u9fff' for v in str(s)) else 'Arial, sans-serif')
-        el=elem(self.svg,'text',x=x,y=y,font_size=z,fill=c,font_weight=w,text_anchor=a,font_family=face);el.text=str(s);return el
-    def center(self,x,y,s,z=17,c=INK,w=400):return self.t(x,y,s,z,c,w,'middle')
-    def end(self,x,y,s,z=17,c=INK,w=400):return self.t(x,y,s,z,c,w,'end')
-    def box(self,x,y,w,h,fill,edge='none',sw=1,r=0):
-        return elem(self.svg,'rect',x=x,y=y,width=w,height=h,fill=fill,stroke=edge,stroke_width=sw,rx=r)
-    def path(self,d,c=INK,w=1,ds=None,fill='none'):
-        q=elem(self.svg,'path',d=d,fill=fill,stroke=c,stroke_width=w,stroke_linecap='round',stroke_linejoin='round')
-        if ds:q.set('stroke-dasharray',ds)
+from collections import Counter
+W=Path(__file__).resolve().parent
+DATA=json.loads((W/'data/figure_data.json').read_text(encoding='utf8'))
+def node(parent,key,**a):
+    return SubElement(parent,key,{k.replace('_','-'):str(v) for k,v in a.items()})
+def coords(points):return ' '.join(f'{x:.2f},{y:.2f}' for x,y in points)
+class Fig:
+    def __init__(self,lang,h,title):
+        self.lang=lang;self.h=h;self.e=Element('svg',xmlns='http://www.w3.org/2000/svg',width='180mm',height=f'{h*.18:.2f}mm',viewBox=f'0 0 1000 {h}')
+        node(self.e,'title').text=title
+        self.rect(0,0,1000,h,'#FFFFFF')
+    def tr(self,zh,en):return en if self.lang=='en' else zh
+    def text(self,x,y,s,z=17,c='#222F40',w=400,align='start',font=None):
+        font=font or ('Microsoft YaHei, Arial, sans-serif' if any('\u3400'<=ch<='\u9fff' for ch in s) else 'Arial, sans-serif')
+        q=node(self.e,'text',x=x,y=y,fill=c,font_family=font,font_size=z,font_weight=w,text_anchor=align);q.text=s;return q
+    def rect(self,x,y,w,h,fill,edge='none',lw=1,rad=0):
+        return node(self.e,'rect',x=x,y=y,width=w,height=h,rx=rad,fill=fill,stroke=edge,stroke_width=lw)
+    def path(self,d,c='none',lw=1,fill='none',dash=None):
+        q=node(self.e,'path',d=d,fill=fill,stroke=c,stroke_width=lw,stroke_linecap='round',stroke_linejoin='round')
+        if dash:q.set('stroke-dasharray',dash)
         return q
-    def line(self,x,y,u,v,c=INK,w=1,ds=None):return self.path(f'M{x},{y} L{u},{v}',c,w,ds)
-    def poly(self,pts,fill,edge='none',w=1):
-        return elem(self.svg,'polygon',points=' '.join(f'{x:.2f},{y:.2f}'for x,y in pts),fill=fill,stroke=edge,stroke_width=w)
-    def point(self,x,y,r,fill,edge='none',w=1):
-        return elem(self.svg,'circle',cx=x,cy=y,r=r,fill=fill,stroke=edge,stroke_width=w)
-    def diamond(self,x,y,r,fill,edge='none',w=1):return self.poly([(x-r,y),(x,y-r),(x+r,y),(x,y+r)],fill,edge,w)
-    def arrow(self,x,y,u,v,c=INK,w=1.9,size=8):
-        # Shaft and tip are a single filled outline.
-        d=math.hypot(u-x,v-y)
-        assert d>size
-        a,b=(u-x)/d,(v-y)/d
-        def xy(p,q):return (x+p*a-q*b,y+p*b+q*a)
-        h=d-size;t=w/2;k=.47*size
-        self.poly([xy(0,t),xy(h,t),xy(h,k),(u,v),xy(h,-k),xy(h,-t),xy(0,-t)],c)
-    def finish(self,i,folder):
-        dest=folder/self.lang;dest.mkdir(parents=True,exist_ok=True)
-        ElementTree(self.svg).write(dest/f'Fig{i}.svg',encoding='utf-8',xml_declaration=True)
+    def line(self,x1,y1,x2,y2,c='#22314B',lw=1,dash=None):
+        return self.path(f'M{x1},{y1}L{x2},{y2}',c,lw,dash=dash)
+    def poly(self,p,c,edge='none',lw=1):
+        return node(self.e,'polygon',points=coords(p),fill=c,stroke=edge,stroke_width=lw,stroke_linejoin='round')
+    def dot(self,x,y,r,c,edge='none',lw=1):return node(self.e,'circle',cx=x,cy=y,r=r,fill=c,stroke=edge,stroke_width=lw)
+    def arrow(self,x,y,tox,toy,c,lw=2,head=9):
+        self.line(x,y,tox,toy,c,lw); ang=math.atan2(toy-y,tox-x)
+        self.poly([(tox,toy),(tox-head*math.cos(ang-.50),toy-head*math.sin(ang-.50)),(tox-head*math.cos(ang+.50),toy-head*math.sin(ang+.50))],c)
+    def finish(self,i):
+        fold=W/'rebuilt'/self.lang;fold.mkdir(exist_ok=True,parents=True);ElementTree(self.e).write(fold/f'Fig{i}.svg',encoding='utf-8',xml_declaration=True)
+def flow(lang):
+    f=Fig(lang,417,'Cross');T=f.tr
+    dark='#203952';blue='#3F6388';pale='#EAF0F5';mist='#B7C9D6';copper='#A04F2D';copper2='#C57D4B';cream='#F6ECE0';gray='#596471'
+    # Chamfered accelerator substrate, with a visibly separate host module below the traces.
+    f.poly([(20,57),(34,43),(958,43),(978,56),(978,188),(963,201),(35,201),(20,187)],pale,blue,1.5)
+    f.poly([(20,187),(35,201),(963,201),(978,188),(978,196),(963,209),(35,209),(20,196)],'#CDD9E4',blue,1)
+    f.text(22,29,'GPU',23,dark,700);f.text(91,29,T('PACE-4 解码','PACE-4 decoding'),17,gray)
+    f.text(55,73,T('共享提示','Shared prompt'),16,dark,700)
+    f.text(225,73,T('各候选的基底','Candidate bases'),17,dark,700)
+    for i in range(4):f.rect(55+i*13,121,11,12,'#6E8DA5' if i!=3 else blue)
+    f.line(105,127,137,127,blue,2)
+    for i,(y,b) in enumerate([(95,'1'),(127,'2'),(159,'B')]):
+        col=copper if i==1 else blue
+        f.path(f'M137,127 C157,127 161,{y} 184,{y} H225',col,2.5 if i==1 else 1.6)
+        for j in range(3):f.rect(187+j*11,y-4,7.5,8,col if j==2 else ('#E7B48A' if i==1 else mist))
+        for j in range(6):
+            for k in range(2):
+                fill=(copper if i==1 else blue) if j==3 else ('#E7BC97' if i==1 else '#ADBFCE')
+                f.rect(225+9*j,y-9+9*k,8,8,fill)
+        f.text(285,y-6,'S',15,col,700);f.text(296,y-3,b,11.5,col)
+        f.line(278,y,337,y,col,1.5)
+    f.line(337,95,337,159,blue,1.6);f.path('M337 127 H374 V207',blue,2.8)
+    # Fork state is held on the device; its two dashed branches feed encoder and decoder.
+    f.rect(436,79,150,97,'#FFFCF7','#B99569',1.4,3)
+    for i in range(7):
+        for j in range(3):f.rect(450+11*i,91+10*j,10,9,['#F0D2AC','#DAB88C','#CE9C65'][(i+2*j)%3])
+    f.text(551,119,'P',28,'#774C2D',600,'middle',font='Cambria, serif')
+    f.text(510,148,T('公共起点','Shared fork state'),16,'#754923',700,'middle')
+    f.text(510,167,'72 MiB',15,'#754923',400,'middle')
+    f.path('M436 127 H382','#996634',1.5,dash='4 4');f.arrow(382,127,374,127,'#996634',1.5,7)
+    f.path('M586 117 H695','#996634',1.5,dash='4 4');f.arrow(695,117,702,117,'#996634',1.5,7)
+    f.text(702,73,T('恢复候选 2','Resume candidate 2'),17,copper,700)
+    f.path('M679 209 V151 L693 137',copper,2.8);f.arrow(693,137,702,137,copper,2.8,8)
+    for i in range(5):
+        for j in range(3):f.rect(702+i*10,112+j*10,9,9,'#CE956A' if i==2 else '#DABFA4')
+    f.arrow(751,127,811,127,dark,2.2)
+    for i in range(5):f.rect(811+i*19,119,15,16,copper if i==4 else '#B1C2D1')
+    f.text(702,169,T('接回更新','Reattach updates'),14,gray)
+    f.text(824,169,T('输出下一词元','Next token'),14,dark,700)
+    # Downward write and upward selective read cross the physical GPU/host boundary.
+    f.arrow(374,207,374,261,blue,3.0,11);f.text(357,238,T('整批写出 · 4 位基底压至 2 位','Write all · 4-bit bases to 2 bits'),17,blue,700,'end')
+    f.arrow(679,253,679,209,copper,2.8,11);f.text(700,238,T('读回候选 2 所需数据','Read what candidate 2 needs'),17,copper,700)
+    f.poly([(26,274),(39,261),(959,261),(974,275),(974,366),(960,379),(40,379),(26,366)],cream,'#9C7655',1.6)
+    f.poly([(27,366),(40,379),(960,379),(974,367),(974,373),(960,385),(40,385),(27,372)],'#DFCCB8','#9C7655',1)
+    f.text(47,293,T('主机内存','Host memory'),19,'#704E37',700)
+    f.text(47,325,'476.25 MiB',24,'#633F2B',700);f.text(47,350,T('32 路 · 第 81 词元','32 candidates · token 81'),14.5,gray)
+    for u in (218,538,755):f.line(u,275,u,360,'#D1B99E',1)
+    f.text(238,285,T('各候选的两位码','Private two-bit codes'),16.5,dark,700)
+    for j,id_ in enumerate(['1','2','B']):
+        yy=296+21*j
+        f.text(240,yy+13,id_,13,gray)
+        for k in range(4):
+            x=260+k*62
+            if j==1:
+                f.rect(x,yy,60,17,'#F8E3D0')
+                f.text(x+30,yy+14,('11','10','00','01')[k],15,copper,700,'middle')
+            else:
+                f.rect(x+3,yy+4,54,9,'#DCD3C7')
+        if j==1:f.rect(256,yy-1,252,19,'none',copper,1.6)
+    f.text(558,285,T('共享秩二因子','Shared rank-2 factors'),15.8,dark,700)
+    for i in range(2):
+        for j in range(4):f.rect(570+i*9,299+j*9,8,8,'#7E91A4')
+    f.text(596,327,'×',21,gray)
+    for i in range(5):
+        for j in range(2):f.rect(621+i*9,309+j*9,8,8,'#B79678')
+    f.text(558,356,'4.50 MiB',15,'#655341',700)
+    f.text(777,285,T('候选辅助状态','Auxiliary state'),15.8,dark,700)
+    for j,l in enumerate([T('待归并更新','Pending updates'),T('私有 KV 后缀','Private KV suffix'),T('卷积状态','Convolution state')]):
+        yy=300+20*j;f.line(778,yy+4,787,yy+4,copper2,2.5);f.text(795,yy+9,l,14.3,gray)
+    f.path('M508 325.5 H521 V253 H679',copper,1.6)
+    # The brackets collect the entire factor pair and the entire auxiliary-state list.
+    f.path('M674 298 H682 V336 H674 M682 317 H738 V253 H679',copper,1.6)
+    f.path('M924 298 H933 V352 H924 M933 325 H946 V253 H738',copper,1.6)
+    f.dot(738,253,2.4,copper);f.dot(679,253,3,copper)
+    f.finish(1)
 
-def grouping(lang,folder):
-    f=Canvas(lang,337,'The same value on two quantization grids')
-    L=f.L
-    ochre='#9C5116';purple='#584795';slate='#24394A'
-    f.t(17,28,L('Residuals after the fork','分叉后的状态增量'),20,INK,700)
-    f.center(184,60,L('State coordinate','状态坐标'),16,GRAY,600)
-    x0=56;y0=99;dx=64;dy=43
-    arr=[['−0.91','0.02','0.85','1.76'],['−1.12','0.05','0.92','1.77'],['−1.07','0.08','0.90','1.69'],['−1.03','0.11','0.88','1.73']]
-    for k in range(4):
-        f.center(x0+(k+.5)*dx,86,k+1,16,purple if k==1 else GRAY,700 if k==1 else 400)
-        f.center(30,y0+(k+.5)*dy+6,'b'+str(k+1),16,ochre if k==1 else GRAY,700 if k==1 else 400)
-    for i,row in enumerate(arr):
-        for j,v in enumerate(row):
-            x=x0+dx*j;y=y0+dy*i
-            bg=slate if i==j==1 else '#F9E5CB' if i==1 else '#E7E4F6' if j==1 else '#F1F4F7'
-            f.box(x+.8,y+.8,dx-1.6,dy-1.6,bg)
-            col=WHT if i==j==1 else ochre if i==1 else purple if j==1 else '#657485'
-            if not i==j==1:f.center(x+dx/2,y+dy/2+6,v,17,col,700 if i==1 or j==1 else 400)
-    f.box(x0,y0+dy,4*dx,dy,'none',ochre,1.8)
-    f.box(x0+dx,y0,dx,4*dy,'none',purple,1.8)
-    f.box(x0+dx,y0+dy,dx,dy,slate)
-    f.center(x0+1.5*dx,y0+dy*1.5+6,'0.05',18,WHT,700)
-    f.path('M312,163.5 H335 V89 H409',ochre,2).set('stroke-linecap','butt')
-    f.path('M152,271 V285 H346 V246 H409',purple,2).set('stroke-linecap','butt')
-    for cy,colour in [(89,ochre),(246,purple)]:
-        f.poly([(415,cy),(406,cy-4.25),(406,cy+4.25)],colour)
-    f.t(17,319,L('Each row is one candidate.','每行代表一条候选。'),16,GRAY)
-    for k,(y,c,title,values,step,decoded) in enumerate([(89,ochre,L('Within one candidate','同一候选内分组'),['−1.12','−0.157','0.807','1.77'],'0.963','−0.157'),
-                                    (246,purple,L('Across candidates','跨候选分组'),['0.02','0.05','0.08','0.11'],'0.030','0.050')]):
-        f.t(385,y-55 if k else y-61,title,20,c,700)
-        f.end(981,y-55 if k else y-61,L('Step ≈ ','步长 ≈ ')+step if not k else L('Step = ','步长 = ')+step,17,c,600)
-        xs=[421+171*j for j in range(4)]
-        f.line(xs[0],y,xs[-1],y,c,1.7)
-        for j,x in enumerate(xs):
-            f.center(x,y-16,['00','01','10','11'][j],16,c if j==1 else GRAY,700 if j==1 else 400)
-            f.point(x,y,6.1,c if j==1 else WHT,c,2.3)
-            f.center(x,y+30,values[j],17.5,c if j==1 else INK,700 if j==1 else 400)
-        if k==0:
-            x=421+513*(.05+1.12)/2.89
-            f.poly([(x,y),(x-5,y-10),(x+5,y-10)],INK)
-            f.center(x,y-17,'0.05',15,INK,700)
-        f.t(385,y+61,L('Reconstruction','重建值'),16,GRAY)
-        f.t(545,y+61,'0.05',18,INK,700)
-        f.arrow(596,y+55,638,y+55,c,1.8,7)
-        f.t(653,y+61,decoded,18,c,700)
-        f.end(981,y+61,L('Error ','绝对误差 ')+('≈ 0.207' if k==0 else '= 0'),16,c,600)
-    f.line(376,163,983,163,HAIR)
-    f.finish(1,folder)
+def mechanism(lang):
+    f=Fig(lang,382,'Cross');T=f.tr
+    plum='#703A70';wine='#512F54';warm='#BE8233';ink='#342D37';gray='#6F6570';silver='#D6CBD8'
+    f.text(15,28,T('增量矩阵 Δ = S − P','Residual matrix Δ = S − P'),21,ink,700)
+    f.text(389,28,T('两种分组的量化范围','Quantization range by grouping axis'),21,ink,700)
+    vals=[[-1.20,.02,.90,1.80],[-1.12,.05,.92,1.77],[-1.15,.08,.88,1.74],[-1.18,.11,.95,1.79]]
+    x0=66;y0=73;cw=64;hh=33
+    for i in range(4):f.text(x0+i*cw+(cw-2)/2,62,str(i+1),15,gray,400,'middle')
+    for j,row in enumerate(vals):
+        f.text(46,y0+j*hh+22,str(j+1),16,gray,400,'end')
+        for i,v in enumerate(row):
+            xx=x0+i*cw;yy=y0+j*hh;fg='#F2F1EF' if j!=1 else '#F1DFBF'
+            if i==1:fg=['#E5D7E7','#D8C1DA','#C7A5C9','#AF86B2'][j]
+            f.rect(xx,yy,62,31,fg)
+            if j==1 or i==1:
+                f.text(xx+31,yy+22,f'{v:.2f}'.replace('-','−'),18,ink,600 if i==1 else 400,'middle')
+    # Row and column braces encode the two axes independently of color.
+    f.rect(x0-1,y0+hh-1,4*cw,hh,'none',warm,2.3)
+    f.rect(x0+cw-1,y0-1,cw,4*hh,'none',plum,2.3)
+    f.text(193,233,T('每行一条候选，每列一个坐标','One candidate per row, one coordinate per column'),14.8,gray,400,'middle')
+    # The narrow interval on the long ruler expands onto a second ruler.
+    left=421;right=959
+    pos=lambda v:left+(v+1.12)/2.89*(right-left)
+    top=104;bot=204;u=pos(.02);v=pos(.11)
+    f.text(389,71,T('第 2 行 · 同一候选','Row 2 · one candidate'),17,'#84541F',700)
+    f.text(right,71,T('极差 2.89','Range 2.89'),16,'#84541F',700,'end')
+    f.line(left,top,right,top,'#B69260',2.1)
+    for v1 in vals[1]:
+        x=pos(v1);f.poly([(x,top-7),(x+5.7,top),(x,top+7),(x-5.7,top)],warm)
+    f.text(left,129,'−1.12',15,gray,400,'middle');f.text(right,129,'1.77',15,gray,400,'middle')
+    f.rect(u,top-11,v-u,22,'none',plum,1.7)
+    f.poly([(u,top+11),(v,top+11),(right,bot),(left,bot)],'#F3ECF3')
+    f.line(u,top+11,left,bot,'#C6ACC8',1.2);f.line(v,top+11,right,bot,'#C6ACC8',1.2)
+    f.text((left+right)/2,177,T('第 2 列 · 同一坐标','Column 2 · one coordinate'),17,wine,700,'middle')
+    f.line(left,bot,right,bot,plum,2)
+    for i,num in enumerate([.02,.05,.08,.11]):
+        x=left+i*(right-left)/3;f.dot(x,bot,6,'white',plum,2.6);f.text(x,231,f'{num:.2f}',17,wine,700,'middle');f.text(x,254,format(i,'02b'),15,gray,400,'middle')
+    f.text(386,254,T('两位码','Two-bit codes'),14,gray,400,'end');f.text(right,276,T('极差 0.09 · 步长 0.03','Range 0.09 · step 0.03'),15,plum,700,'end')
+    f.line(16,291,982,291,silver)
+    f.text(17,322,T('用秩二因子存刻度','Store the grid as rank-2 factors'),18,ink,700)
+    f.text(17,348,T('中心 M、步长 W 分别分解','Factorize M and W separately'),15,gray)
+    # Depict two separately factored dense tables at matched spatial coordinates.
+    def grid(x,y,a,b,st,col):
+        for j in range(b):
+            for i in range(a):f.rect(x+i*st,y+j*st,st-.8,st-.8,col)
+    grid(389,311,8,6,8,'#BFA6C3');f.text(470,342,'≈',27,ink)
+    grid(512,311,2,6,8,'#865887');f.text(542,342,'×',24,gray);grid(576,324,8,2,8,'#B48443')
+    f.text(687,327,'144 → 4.50 MiB',22,wine,700);f.text(687,354,T('共享刻度表 · 32 路','Shared tables · 32 candidates'),15,gray)
+    f.finish(2)
 
-def paths(lang,folder):
-    f=Canvas(lang,372,'Batch write and selective restore')
-    L=f.L;blue='#255F90';rust='#A54825';muted='#607282'
-    f.t(13,26,L('Write all candidates','整批写出'),20,blue,700)
-    f.end(986,26,L('Read candidate 2','读回候选 2'),20,rust,700)
-    f.box(9,41,982,130,'#F1F5F9')
-    f.box(9,227,982,135,'#FCF5EC')
-    f.line(10,171,990,171,'#A5BACB',1.25)
-    f.box(75,227,890,128,'#FFFCF7','#6B8397',1.65,4)
-    f.t(22,66,'GPU',16,INK,700)
-    f.t(22,252,L('Host','主机'),16,INK,700)
-    def matrix(x,y,bg,focus,cols=5,rows=3,ts=8):
-        for i in range(rows):
-            for j in range(cols):
-                c=focus if (i+2*j)%5 in (0,1) else bg
-                f.box(x+j*ts,y+i*ts,ts-1.3,ts-1.3,c)
-    # Branches share the input and fork state. The code rows have distinct owners.
-    for j in range(4):f.box(56+14*j,99.5,11,13,'#6382A0')
-    f.center(82.5,143,L('Prompt','提示'),16,INK)
-    f.line(109,106,122,106,blue,1.75).set('stroke-linecap','butt')
-    for i,(y,tag) in enumerate([(72,'1'),(106,'2'),(140,'B')]):
-        f.path(f'M122,106 C141,106 143,{y} 162,{y} H165',blue,1.7)
-        f.box(165,y-14,86,28,WHT,'#7294AF',1.2,2.5)
-        matrix(170,y-11.35,'#B9CDE0','#527FA8',6,3,8)
-        f.t(224,y+4,'S',15,blue,600)
-        f.t(235,y+7,tag,12,blue,600)
-        f.line(251,y,271,y,blue,1.75).set('stroke-linecap','butt')
-    f.line(271,72,271,140,blue,1.75)
-    f.point(271,106,2.65,blue)
-    f.arrow(271,106,299.5,106,blue,1.95)
-    f.box(299,79,130,54,'#FFFFFF',blue,1.45,3)
-    f.center(364,101,L('Fit grids','拟合网格'),16.5,blue,700)
-    f.center(364,121,L('Pack codes','打包编码'),15.5,blue)
-    f.box(468,59.5,123,93,'#FFFEFB','#AA8D62',1.3,3)
-    matrix(488,72,'#EBD3A8','#C39250',6,3,8)
-    f.t(550,92,'P',22,'#624524',700,face='Cambria, serif')
-    f.center(529.5,117,L('Fork state','公共起点'),16,'#775322',600)
-    f.center(529.5,139,'72 MiB',16,'#775322')
-    # A dashed connection on each side of P, with a full dash at each end.
-    def fork_link(start,tip,n):
-        sign=1 if tip>start else -1
-        pitch=(abs(tip-start)-8)/(n-.42)
-        for j in range(n-1):
-            x=start+sign*j*pitch
-            f.line(x,106,x+sign*(pitch*.58-1),106,'#96682E',1.8)
-        f.arrow(start+sign*(n-1)*pitch,106,tip,106,'#96682E',1.8,8)
-    fork_link(468,428.5,4)
-    fork_link(591,644.5,6)
-    f.box(644,79,133,54,WHT,rust,1.5,3)
-    f.center(710.5,101,L('Rebuild base','重建基底'),16,rust,700)
-    f.center(710.5,121,L('Apply updates','接回更新'),15,rust)
-    f.arrow(777,106,810.75,106,rust,1.9)
-    matrix(810,91.65,'#EBC6AF','#B76640',5,3,10)
-    f.arrow(858.4,106,899.75,106,rust,1.9)
-    for i in range(4):f.box(899+i*16,98.5,13,15,rust if i==3 else '#D8AD92')
-    f.center(929.5,143,L('Next token','下一个词元'),16,INK,600)
-    # One frame holds the complete batch. Only the selected fields feed the return path.
-    f.arrow(364,133,364,227.45,blue,2.45,10)
-    f.end(348,204,L('476.25 MiB to host','写入主机 476.25 MiB'),16,blue,600)
-    f.arrow(710.5,241,710.5,132.55,rust,2.45,10)
-    f.t(727,204,L('Selected fields only','仅读取所选字段'),16,rust,600)
-    f.box(385,271,239,45,'none',rust,1.2)
-    f.center(206,263,L('Private codes','私有两位码'),16.5,INK,700)
-    f.center(504.5,263,L('Shared factors','共享因子'),16.5,INK,700)
-    f.center(823.5,263,L('Auxiliary state','辅助状态'),16.5,INK,700)
-    for i in range(3):
-        y=272+i*16
-        c=rust if i==1 else '#ACB6BB'
-        f.end(98,y+11,['1','2','B'][i],13.5,c,600)
-        for j in range(11):f.box(108+j*18,y,16,11,c if i==1 else '#D3D7D9')
-        for j in range(3):f.box(730.5+j*63,y,60,11,[rust,'#D08257','#B46236'][j] if i==1 else '#D3D7D9')
-    f.box(104,286,204,15,'none',rust,1.2)
-    f.box(727,286,193,15,'none',rust,1.2)
-    for i,letter in enumerate(['M','W']):
-        x=399+i*115
-        f.t(x,300,letter,18,'#725122',600,face='Cambria, serif')
-        matrix(x+26,276.65,'#D9C6A2','#A17B42',2,5,7)
-        f.center(x+51,299,'×',16,GRAY)
-        matrix(x+63,287.15,'#D9C6A2','#A17B42',5,2,7)
-    for x in (351,659):f.line(x,251,x,345,'#D1C1B1',1)
-    f.center(206,342,'288 MiB',16,INK,600)
-    f.center(504.5,342,'4.50 MiB',16,INK,600)
-    f.center(823.5,342,'183.75 MiB',16,INK,600)
-    f.path('M308,293.5 H326 V241 H710.5',rust,1.95).set('stroke-linecap','butt')
-    f.path('M624,293.5 H636 V241',rust,1.95).set('stroke-linecap','butt')
-    f.path('M727,293.5 H710.5 V241',rust,1.95).set('stroke-linecap','butt')
-    f.point(636,241,3,rust);f.point(710.5,241,3,rust)
-    f.finish(2,folder)
-
-
-
-def mechanism_results(lang,folder):
-    f=Canvas(lang,365,'Equal-storage comparisons on paired snapshots')
-    L=f.L;dot='#205D8D';line='#8F4061';quiet='#566B80'
-    f.t(16,24,L('Change in top-1 agreement (pp)','首选词元一致率变化（百分点）'),19,INK,700)
-    f.point(490,18,3.9,dot)
-    f.t(503,24,'ARC-Challenge',15.5,INK,500)
-    f.diamond(641,18,4.5,WHT,line,1.6).set('stroke-linejoin','round')
-    f.t(655,24,'MMLU-Pro',15.5,INK,500)
-    x0,x1=60,731;floor=294
-    X=lambda x:x0+(x-6.6)*(x1-x0)/3.85
-    Y=lambda y:floor-(y+1.6)*26.35
-    rows=DATA['ablation'];pos=0;ys=[];xs=[]
-    f.box(x0,Y(0),x1-x0,floor-Y(0),'#FAF1EF')
-    for v in [-1,0,2,4,6,8]:
-        y=Y(v)
-        f.line(x0-4,y,x0,y,quiet,1.1)
-        if v!=-1:f.line(x0,y,x1,y,quiet if not v else GRID,1.3 if not v else .9,'5 4' if not v else None)
-        f.end(46,y+5,str(v).replace('-','−'),15,GRAY)
-    f.line(x0,floor,x1,floor,GRAY)
-    for v in [7,8,9,10]:
-        x=X(v);f.line(x,floor,x,floor+5,GRAY)
-        f.center(x,floor+25,str(v),15,GRAY)
+def timing(lang):
+    f=Fig(lang,331,'Pause latency');T=f.tr
+    ink='#342D30';orange='#B74737';slate='#535760';gray='#676169';faint='#E4DCDA'
+    f.text(13,27,T('整批暂停耗时（ms）','Batch pause latency (ms)'),22,ink,700)
+    f.text(984,27,T('三处暂停，每批均省约 14 ms','About 14 ms saved at each pause position'),16,gray,400,'end')
+    X=lambda tok:244+(tok-81)*(872-244)/(513-81)
+    Y=lambda ms:220-(ms-42)*3.86
+    rows=DATA['latency'];series=[[(X(r['tokens']),Y(mean(r['arms'][arm]['pause_ms']))) for r in rows] for arm in ['pace','pacex']]
+    # The percentage labels lie inside the opaque band. The outside mean labels
+    # need a short break in any grid line passing behind their printed figures.
+    label_zones=[(x-25,x+25,y+dy-15,y+dy+3)
+                 for seq,dy in zip(series,[-9,21]) for x,y in seq]
+    for (x,top),(_,bottom),row in zip(series[0],series[1],rows):
+        start=x-78 if row['tokens']==513 else x+8
+        label_zones.append((start,start+70,(top+bottom)/2-10,(top+bottom)/2+8))
+    for v in (45,55,65,75,85):
+        y=Y(v);left=110
+        for a,b in sorted((a,b) for a,b,t,btm in label_zones if t<=y<=btm):
+            if a>left:f.line(left,y,a,y,faint,1)
+            left=max(left,b)
+        if left<895:f.line(left,y,895,y,faint,1)
+        f.text(97,y+5,str(v),15,gray,400,'end')
+    f.poly(series[0]+series[1][::-1],'#F9EDE8')
+    # Markers cover the ends of the vertical connectors at the exact measured coordinates.
+    for r,(x,top),(other_x,bottom) in zip(rows,series[0],series[1]):
+        assert x==other_x
+        stem=f.line(x,top,x,bottom,'#917A69',1.7)
+        stem.set('id',f'latency-span-{r["tokens"]}')
+        side=-1 if r['tokens']==513 else 1
+        f.text(x+side*12,(top+bottom)/2+5,f'−{r["cut"]:.2f}%',15.5,ink,600,'end' if side==-1 else 'start')
+    for i,(seq,col) in enumerate(zip(series,[slate,orange])):
+        path='M'+' L'.join(f'{x} {y}' for x,y in seq);f.path(path,col,3.1,dash='10 5' if i==0 else None)
+        for j,(x,y) in enumerate(seq):
+            val=mean(rows[j]['arms'][['pace','pacex'][i]]['pause_ms'])
+            if i==0:f.rect(x-4.7,y-4.7,9.4,9.4,'white',col,2.2)
+            else:f.dot(x,y,5.6,col,'white',1)
+            f.text(x,y-9 if i==0 else y+21,f'{val:.2f}',16,col,700,'middle')
+    f.text(905,series[0][-1][1]+5,'PACE',17,slate,700)
+    f.text(905,series[1][-1][1]+5,'Cross',17,orange,700)
+    f.line(110,234,895,234,'#7D7071',1)
     for r in rows:
-        u=r['row']['error_pct']-r['dense']['error_pct']
-        v=r['dense']['agreement_pct']-r['row']['agreement_pct']
-        xs.append(u);ys.append(v);pos+=int(v>0)
-        if r['suite']=='ARC-Challenge':
-            f.point(X(u),Y(v),3.35 if r['index']==23 else 3.9,dot)
-        else:
-            mark=f.diamond(X(u),Y(v),9.0 if r['index']==9 else 4.5,WHT,line,1.6)
-            mark.set('stroke-linejoin','round')
-    # The leader ends on the upper-left edge. Both observations keep their exact coordinates.
-    j=next(k for k,r in enumerate(rows) if r['index']==9)
-    px,py=X(xs[j]),Y(ys[j])
-    f.path(f'M{px-55},{py-22} h17 L{px-4.5},{py-4.5}',GRAY,1.18).set('stroke-linecap','butt')
-    f.end(px-62,py-17,L('Two questions','两题接近重合'),14,GRAY)
-    f.center((x0+x1)/2,349,L('Reduction in state error (percentage points)','重建误差降幅（百分点）'),17,INK,600)
-    f.end(x1-8,Y(0)-8,L('No change','一致率不变'),14.5,GRAY)
-    f.end(x1-8,floor-11,L('Lower agreement','一致率下降'),15,'#8B463D',500)
-    f.line(753,46,753,296,HAIR)
-    for y,val,caption,detail in [(84,'32 / 32',L('Lower state error','重建误差降低'),L('17.54% to 9.60%','17.54% 降至 9.60%')),
-                                 (207,f'{pos} / 32',L('Higher agreement','首选词元一致率提高'),L(f'Mean gain  {mean(ys):.2f} pp',f'平均提高 {mean(ys):.2f} 个百分点'))]:
-        f.t(777,y,val,23,INK,700)
-        f.t(777,y+29,caption,16.5,INK,600)
-        f.t(777,y+55,detail,15.5,quiet)
-    f.line(777,164,977,164,GRID)
-    f.finish(3,folder)
-
-def savings(lang,folder):
-    f=Canvas(lang,255,'Distribution of paired differences by dataset')
-    L=f.L;cols=['#984926','#2C6091','#664787']
-    x0,x1=212,838;X=lambda x:x0+(x1-x0)*x/7
-    f.t(15,23,L('Dataset','数据集'),17,INK,600)
-    f.t(x0,23,L('Pause time saved over independent 2-bit quantization (ms)','相对逐候选两位量化节省的暂停时间（ms）'),17,INK,600)
-    f.end(972,23,L('Mean (ms)','均值（ms）'),16,INK,600)
-    for k in range(8):
-        if k:f.line(X(k),38,X(k),218,HAIR,1,'2 4')
-        f.center(X(k),241,k,15,GRAY)
-    for j,suite in enumerate(['OpenBookQA','CommonsenseQA','LogiQA']):
-        row=[r['row64']-r['pacex'] for r in DATA['paired'] if r['suite']==suite]
-        value=mean(row);y=67+59*j;col=cols[j]
-        f.t(15,y+6,suite,17.2,col,600)
-        f.line(x0,y,x1,y,GRID,.85)
-        stack=[]
-        for v in sorted(row):
-            x=X(v)
-            for off in [0,-10,10,-20,20,-30,30]:
-                if all((x-u)**2+(y+off-w)**2>9.7**2 for u,w in stack):break
-            else:raise ValueError('Insufficient swarm height')
-            stack.append((x,y+off))
-            f.point(x,y+off,4.6,col,WHT,.85)
-        xx=X(value)
-        f.poly([(xx,y-16),(xx-5,y-25),(xx+5,y-25)],INK)
-        f.end(972,y+6,f'{value:.2f}',18.5,col,700)
-    f.line(877,38,877,218,HAIR)
-    f.path(f'M{x0},38 V218 H{x1}',GRAY,1.25)
-    f.finish(4,folder)
-
-def access(lang,folder):
-    f=Canvas(lang,298,'One candidate or the full batch')
-    L=f.L;slate='#174D78';copper='#A34C22'
-    data={(r['width'],r['keep']):r for r in DATA['selective_restore']}
-    f.t(18,25,L('Readback through the first new token','从读回到首个新词元'),19,INK,700)
-    f.diamond(468,19,6,copper)
-    f.t(482,25,L('One candidate','单路恢复'),16,copper,600)
-    f.point(650,19,5.3,slate)
-    f.t(664,25,L('Full batch','整批恢复'),16,slate,600)
-    f.line(781,6,781,278,HAIR)
-    f.center(890,25,L('Total pause saved','总暂停节省'),16.5,INK,700)
-    f.center(890,47,L('One restored (ms)','只恢复一路（ms）'),15,GRAY)
-    left=153;right=736
-    X=lambda v:left+(v+4)*(right-left)/44
-    f.center(56,65,L('Batch size','候选数'),15.3,GRAY,600)
-    f.t(X(0)+9,64,L('Faster with Cross','Cross 读回更快'),15,GRAY)
-    f.arrow(X(0)+159,59,X(0)+201,59,GRAY,1.15,6)
-    f.box(X(-4)-34,76,X(0)-X(-4)+34,151,'#FCF0EA')
-    for tick in [0,10,20,30,40]:
-        if tick:
-            # Allow white space under the value labels on the second and third rows.
-            spans={10:[(76,138),(162,227)],40:[(76,189),(213,227)]}.get(tick,[(76,227)])
-            for a,b in spans:f.line(X(tick),a,X(tick),b,GRID,1,'3 4')
-        else:f.line(X(0),76,X(0),227,GRAY,1.35).set('stroke-linecap','butt')
-        f.center(X(tick),247,str(tick),15,GRAY)
-    for j,b in enumerate([16,32,128]):
-        y=99+51*j
-        one=data[b,1]['savings_ms'];all_=data[b,b]['savings_ms']
-        a=one['restore_ms'];v=all_['restore_ms']
-        f.center(56,y+6,str(b),18,INK,600)
-        f.line(X(a),y,X(v),y,'#8798A5',1.8)
-        f.diamond(X(a),y,6.6,copper)
-        f.point(X(v),y,6.2,slate)
-        f.end(X(a)-14,y+5,f'−{abs(a):.2f}',16,copper,600)
-        f.t(X(v)+13,y+5,f'+{v:.2f}',16,slate,600)
-        f.center(890,y+6,f"+{one['pause_ms']:.2f}",18,INK,600)
-    f.line(X(-4)-34,227,right,227,GRAY,1.15)
-    f.center((left+right-34)/2,281,L('Readback time saved, native minus Cross (ms)','读回节省时间，原生格式减去 Cross（ms）'),16.5,INK,600)
-    f.center(890,263,L('Write + readback','整批写出与单路读回'),15.5,GRAY)
-    f.finish(5,folder)
-
-def length(lang,folder):
-    f=Canvas(lang,340,'Effect of the private suffix length')
-    L=f.L
-    f.t(14,25,L('Batch pause latency (ms)','整批暂停耗时（ms）'),19,INK,700)
-    f.end(982,25,L('24 questions at each position','每个暂停位置均为同一批 24 道题'),15.7,GRAY)
-    rows=DATA['latency'];a,b=114,785
-    X=lambda p:a+(b-a)*(p-81)/432
-    Y=lambda v:256-4.88*(v-44)
-    for v in [45,55,65,75,85]:
-        f.end(66,Y(v)+5,v,15,GRAY)
-        f.line(146 if v==65 else 77,Y(v),752 if v in (65,85) else 799,Y(v),'#DEE5EB',1)
-    def dashed(p,q,col,square):
-        x,y=p;u,v=q
-        d=math.hypot(u-x,v-y)
-        dx=(u-x)/d;dy=(v-y)/d
-        inset=5/dx if square else 6/(dx+abs(dy))+1.25
-        visible=d-2*inset
-        dash=7 if square else 2
-        count=round((visible+4)/(dash+4))
-        gap=(visible-count*dash)/(count-1)
-        def point(t):return f'{x+t*dx:.4f},{y+t*dy:.4f}'
-        parts=[]
-        for k in range(count):
-            t=inset+k*(dash+gap)
-            parts.append(f'M{point(0 if k==0 else t)} L{point(d if k==count-1 else t+dash)}')
-        f.path(' '.join(parts),col,2.15)
-    for i,(tag,txt,col) in enumerate([('pace',L('Native 4-bit','原生四位'),'#505B6E'),('row64',L('Independent 2-bit','逐候选两位'),'#985D1A'),('pacex','Cross','#AC3045')]):
-        ys=[mean(r['arms'][tag]['pause_ms'])for r in rows]
-        pts=[(X(r['tokens']),Y(y))for r,y in zip(rows,ys)]
-        if i==2:f.path('M'+' L'.join(f'{x},{y}' for x,y in pts),col,3)
-        else:
-            for p,q in zip(pts,pts[1:]):dashed(p,q,col,i==0)
-        for j,((x,y),v) in enumerate(zip(pts,ys)):
-            if i==0:f.box(x-5,y-5,10,10,WHT,col,2.1)
-            elif i==1:f.diamond(x,y,6,WHT,col,2)
-            else:f.point(x,y,5.7,col)
-        f.t(819,pts[-1][1]+[5.5,2,9][i],txt,16,col,700)
+        x=X(r['tokens']);f.line(x,234,x,240,'#647479',1);f.text(x,257,str(r['tokens']),17,ink,700,'middle')
+    f.text(13,257,T('暂停位置（词元）','Pause position (token)'),15,gray)
+    # Align the two timing rows with their measured pause positions.
+    cx=[X(r['tokens']) for r in rows]
     for j,r in enumerate(rows):
-        x=X(r['tokens'])
-        for k,(tag,c) in enumerate([('pace','#505B6E'),('pacex','#AC3045')]):
-            m=mean(r['arms'][tag]['pause_ms']);y=Y(m)+(-11.75 if not k else 22.65)
-            f.center(x,y,f'{m:.2f}',16,c,600)
-        f.center(x,294,r['tokens'],16,INK,600)
-        f.line(x,272,x,277,GRAY)
-    f.line(77,272,799,272,GRAY,1.2)
-    f.center(438,324,L('Generated tokens at the pause','暂停时已生成的词元数'),16.5,INK,600)
-    f.finish(6,folder)
-def main(folder):
-    for lang in ('en','zh'):
-        for draw in (grouping,paths,mechanism_results,savings,access,length):draw(lang,folder)
-if __name__=='__main__':main(BASE/'rebuilt')
+        for k,(arm,col) in enumerate([('pace',slate),('pacex',orange)]):
+            v=r['arms'][arm];f.text(cx[j],288+k*23,f'{mean(v["save_ms"]):.2f} + {mean(v["restore_ms"]):.2f}',15.5,col,600,'middle')
+    f.line(14,264,985,264,'#B7C2C4',1)
+    f.text(14,288,T('PACE · 存出 + 恢复','PACE · write + restore'),15.2,slate,600)
+    f.text(14,311,T('Cross · 存出 + 恢复','Cross · write + restore'),15.2,orange,600)
+    f.finish(3)
+
+def ablation(lang):
+    f=Fig(lang,380,'Paired grouping-axis effects');T=f.tr
+    ink='#243349';gray='#5B6570';iris='#2769A1';rust='#AE4775';grid='#DFE3E8'
+    f.text(17,28,T('首选词元一致率变化（百分点）','Change in top-1 token agreement (percentage points)'),21,ink,700)
+    f.dot(655,22,5.7,iris);f.text(670,28,'ARC-Challenge',15,ink)
+    f.poly([(829,15.5),(835.5,22),(829,28.5),(822.5,22)],'none',rust,2.1);f.text(845,28,'MMLU-Pro',15,ink)
+    X=lambda x:90+(x-6.6)/(10.35-6.6)*588
+    Y=lambda y:280-(y+1.5)*24.6
+    left,right=87,688
+    for val in [-1,0,2,4,6,8]:
+        y=Y(val);f.line(left,y,right,y,'#887C88' if val==0 else grid,1.5 if val==0 else 1,'5 4' if val==0 else None)
+        f.text(70,y+5,str(val).replace('-','−'),15,gray,400,'end')
+    f.text(685,Y(0)-6,T('一致率持平','Equal agreement'),14.5,gray,400,'end')
+    f.line(left,292,right,292,gray,1)
+    for val in [7,8,9,10]:
+        x=X(val);f.line(x,292,x,298,gray,1);f.text(x,317,str(val),15,gray,400,'middle')
+    ys=[]
+    items=[]
+    for r in DATA['ablation']:
+        a,b=r['row'],r['dense'];dx=a['error_pct']-b['error_pct'];dy=b['agreement_pct']-a['agreement_pct'];x,y=X(dx),Y(dy);ys.append(dy);items.append((x,y,r))
+    # Draw hollow points last; near-coincident points remain outlined and retain exact locations.
+    for x,y,r in sorted(items,key=lambda p:p[2]['suite']):
+        g=node(f.e,'g');node(g,'title').text=f"{r['suite']} · {r['question_id']}"
+        if r['suite']=='ARC-Challenge':node(g,'circle',cx=x,cy=y,r=5.8,fill=iris,stroke='white',stroke_width=1.15)
+        else:node(g,'polygon',points=coords([(x,y-6.5),(x+6.5,y),(x,y+6.5),(x-6.5,y)]),fill='none',stroke=rust,stroke_width=2.1)
+    f.text((left+right)/2,346,T('状态重建误差的降幅（百分点）','Reduction in state reconstruction error (percentage points)'),17,ink,700,'middle')
+    # Plot the overall mean on the same vertical scale as the question-level points.
+    f.line(716,54,716,306,'#C1B8C2',1)
+    ym=Y(mean(ys));xx=752
+    f.text(741,ym-24,T('平均一致率增益','Mean agreement gain'),16,gray,600)
+    f.poly([(xx,ym-7),(xx+7,ym),(xx,ym+7),(xx-7,ym)],iris)
+    f.text(774,ym+5,T('+2.67 个百分点','+2.67 pp'),17,ink,600)
+    f.line(741,224,974,224,grid,1)
+    f.text(741,250,T('32 题的重建误差均下降','Lower error on all 32 questions'),15,gray,600)
+    f.text(741,276,'17.54% → 9.60%',17,ink,600)
+    f.text(741,299,T('逐候选 → 跨候选','Within- → cross-candidate'),14.7,gray)
+    f.finish(4)
+if __name__=='__main__':
+    for lang in ('zh','en'):
+        for fn in (flow,mechanism,timing,ablation):fn(lang)

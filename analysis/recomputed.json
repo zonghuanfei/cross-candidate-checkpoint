@@ -36,6 +36,7 @@
         "42.1 / 34.9",
         "17.10%",
         "2.392 / 2.385",
+        "0.30%",
         "0.30%"
       ],
       [
@@ -43,14 +44,16 @@
         "92.3 / 65.7",
         "28.85%",
         "2.608 / 2.576",
-        "1.24%"
+        "1.24%",
+        "1.02%"
       ],
       [
         "128",
         "260.2 / 154.9",
         "40.49%",
         "3.913 / 3.738",
-        "4.48%"
+        "4.48%",
+        "2.69%"
       ]
     ],
     [
@@ -1106,6 +1109,665 @@
         13,
         17,
         25
+      ]
+    }
+  },
+  "table2_attribution": {
+    "16": {
+      "width": 16,
+      "repetitions_per_question_and_method": 5,
+      "full_batch_records": 60,
+      "observed": {
+        "mean_of_medians": {
+          "pace": {
+            "gen_ms": 2053.687172330683,
+            "pause_ms": 42.13640468272691,
+            "e2e_ms": 2392.46339230643
+          },
+          "pacex": {
+            "gen_ms": 2053.236197505612,
+            "pause_ms": 34.932833000008635,
+            "e2e_ms": 2385.3800105086216
+          }
+        },
+        "pace_minus_cross": {
+          "gen_ms": 0.4509748250711709,
+          "pause_ms": 7.203571682718272,
+          "e2e_ms": 7.083381797807912
+        },
+        "pause_reduction_pct": 17.09583847259577,
+        "e2e_reduction_pct": 0.296070645034165,
+        "summary_remainder_ms": -0.5711647099815309,
+        "question_ranges_ms": {
+          "gen_ms": [
+            -19.62237199768424,
+            9.961284988094121
+          ],
+          "pause_ms": [
+            6.944791995920241,
+            7.854925061110407
+          ],
+          "e2e_ms": [
+            -10.655549063812941,
+            14.544285018928349
+          ]
+        }
+      },
+      "counterfactual": {
+        "equal_gen": {
+          "pace_e2e_ms": 2392.46339230643,
+          "cross_e2e_ms": 2385.8309853336928,
+          "saving_ms": 6.632406972737044,
+          "reduction_pct": 0.2772208341438044
+        },
+        "pause_only": {
+          "pace_e2e_ms": 2392.46339230643,
+          "cross_e2e_ms": 2385.259820623711,
+          "saving_ms": 7.203571682718575,
+          "reduction_pct": 0.3010943325562882
+        }
+      },
+      "by_question": [
+        {
+          "question": 1,
+          "measured_medians": {
+            "pace": {
+              "gen_ms": 2052.6298410259187,
+              "pause_ms": 42.00093500548974,
+              "e2e_ms": 2381.990789959673
+            },
+            "pacex": {
+              "gen_ms": 2049.959544034209,
+              "pause_ms": 34.81680195545778,
+              "e2e_ms": 2375.031117000617
+            }
+          },
+          "pace_minus_cross": {
+            "gen_ms": 2.6702969917096198,
+            "pause_ms": 7.18413305003196,
+            "e2e_ms": 6.959672959055752
+          },
+          "summary_remainder_ms": -2.894757082685828,
+          "modeled": {
+            "common_pace_gen_ms": 2052.6298410259187,
+            "cross_e2e_equal_gen_ms": 2377.7014139923267,
+            "common_pace_nonpause_ms": 2339.989854954183,
+            "cross_e2e_pause_only_ms": 2374.806656909641
+          }
+        },
+        {
+          "question": 5,
+          "measured_medians": {
+            "pace": {
+              "gen_ms": 2052.4000669829547,
+              "pause_ms": 41.95480700582266,
+              "e2e_ms": 2387.922076974064
+            },
+            "pacex": {
+              "gen_ms": 2042.4387819948606,
+              "pause_ms": 34.97095505008474,
+              "e2e_ms": 2375.3548359964043
+            }
+          },
+          "pace_minus_cross": {
+            "gen_ms": 9.961284988094121,
+            "pause_ms": 6.983851955737919,
+            "e2e_ms": 12.567240977659822
+          },
+          "summary_remainder_ms": -4.377895966172218,
+          "modeled": {
+            "common_pace_gen_ms": 2052.4000669829547,
+            "cross_e2e_equal_gen_ms": 2385.3161209844984,
+            "common_pace_nonpause_ms": 2345.9672699682415,
+            "cross_e2e_pause_only_ms": 2380.938225018326
+          }
+        },
+        {
+          "question": 9,
+          "measured_medians": {
+            "pace": {
+              "gen_ms": 2037.5990250031464,
+              "pause_ms": 42.15221502818167,
+              "e2e_ms": 2377.8043809579685
+            },
+            "pacex": {
+              "gen_ms": 2057.2213970008306,
+              "pause_ms": 35.04347498528659,
+              "e2e_ms": 2388.4599300217815
+            }
+          },
+          "pace_minus_cross": {
+            "gen_ms": -19.62237199768424,
+            "pause_ms": 7.108740042895079,
+            "e2e_ms": -10.655549063812941
+          },
+          "summary_remainder_ms": 1.8580828909762204,
+          "modeled": {
+            "common_pace_gen_ms": 2037.5990250031464,
+            "cross_e2e_equal_gen_ms": 2368.8375580240972,
+            "common_pace_nonpause_ms": 2335.652165929787,
+            "cross_e2e_pause_only_ms": 2370.6956409150735
+          }
+        },
+        {
+          "question": 13,
+          "measured_medians": {
+            "pace": {
+              "gen_ms": 2052.350095997099,
+              "pause_ms": 42.69787506200373,
+              "e2e_ms": 2393.3194899582304
+            },
+            "pacex": {
+              "gen_ms": 2049.5996880345047,
+              "pause_ms": 34.842950000893325,
+              "e2e_ms": 2382.40083004348
+            }
+          },
+          "pace_minus_cross": {
+            "gen_ms": 2.7504079625941813,
+            "pause_ms": 7.854925061110407,
+            "e2e_ms": 10.918659914750606
+          },
+          "summary_remainder_ms": 0.3133268910460174,
+          "modeled": {
+            "common_pace_gen_ms": 2052.350095997099,
+            "cross_e2e_equal_gen_ms": 2385.151238006074,
+            "common_pace_nonpause_ms": 2350.6216148962267,
+            "cross_e2e_pause_only_ms": 2385.46456489712
+          }
+        },
+        {
+          "question": 17,
+          "measured_medians": {
+            "pace": {
+              "gen_ms": 2065.8223449718207,
+              "pause_ms": 42.047013994306326,
+              "e2e_ms": 2408.4689479786903
+            },
+            "pacex": {
+              "gen_ms": 2064.382090989966,
+              "pause_ms": 35.102221998386085,
+              "e2e_ms": 2400.3029669984244
+            }
+          },
+          "pace_minus_cross": {
+            "gen_ms": 1.4402539818547666,
+            "pause_ms": 6.944791995920241,
+            "e2e_ms": 8.165980980265886
+          },
+          "summary_remainder_ms": -0.2190649975091219,
+          "modeled": {
+            "common_pace_gen_ms": 2065.8223449718207,
+            "cross_e2e_equal_gen_ms": 2401.743220980279,
+            "common_pace_nonpause_ms": 2366.421933984384,
+            "cross_e2e_pause_only_ms": 2401.52415598277
+          }
+        },
+        {
+          "question": 25,
+          "measured_medians": {
+            "pace": {
+              "gen_ms": 2061.321660003159,
+              "pause_ms": 41.96558200055733,
+              "e2e_ms": 2405.2746680099517
+            },
+            "pacex": {
+              "gen_ms": 2055.8156829793006,
+              "pause_ms": 34.820594009943306,
+              "e2e_ms": 2390.7303829910234
+            }
+          },
+          "pace_minus_cross": {
+            "gen_ms": 5.505977023858577,
+            "pause_ms": 7.144987990614027,
+            "e2e_ms": 14.544285018928349
+          },
+          "summary_remainder_ms": 1.8933200044557452,
+          "modeled": {
+            "common_pace_gen_ms": 2061.321660003159,
+            "cross_e2e_equal_gen_ms": 2396.236360014882,
+            "common_pace_nonpause_ms": 2363.3090860093944,
+            "cross_e2e_pause_only_ms": 2398.1296800193377
+          }
+        }
+      ]
+    },
+    "32": {
+      "width": 32,
+      "repetitions_per_question_and_method": 5,
+      "full_batch_records": 60,
+      "observed": {
+        "mean_of_medians": {
+          "pace": {
+            "gen_ms": 2221.04599015438,
+            "pause_ms": 92.28921250905842,
+            "e2e_ms": 2608.029788340597
+          },
+          "pacex": {
+            "gen_ms": 2216.229335172102,
+            "pause_ms": 65.6673866615165,
+            "e2e_ms": 2575.814601839132
+          }
+        },
+        "pace_minus_cross": {
+          "gen_ms": 4.8166549822781235,
+          "pause_ms": 26.621825847541913,
+          "e2e_ms": 32.21518650146512
+        },
+        "pause_reduction_pct": 28.846086258379238,
+        "e2e_reduction_pct": 1.235230772496758,
+        "summary_remainder_ms": 0.7767056716450801,
+        "question_ranges_ms": {
+          "gen_ms": [
+            -22.30553003028035,
+            57.10222397465259
+          ],
+          "pause_ms": [
+            26.26432100078091,
+            27.184291975572705
+          ],
+          "e2e_ms": [
+            5.101552058476955,
+            84.85511201433837
+          ]
+        }
+      },
+      "counterfactual": {
+        "equal_gen": {
+          "pace_e2e_ms": 2608.029788340597,
+          "cross_e2e_ms": 2580.6312568214103,
+          "saving_ms": 27.39853151918669,
+          "reduction_pct": 1.0505451909205175
+        },
+        "pause_only": {
+          "pace_e2e_ms": 2608.029788340597,
+          "cross_e2e_ms": 2581.407962493055,
+          "saving_ms": 26.621825847541913,
+          "reduction_pct": 1.0207638718912218
+        }
+      },
+      "by_question": [
+        {
+          "question": 1,
+          "measured_medians": {
+            "pace": {
+              "gen_ms": 2215.2150489855558,
+              "pause_ms": 91.89706202596426,
+              "e2e_ms": 2594.676567008719
+            },
+            "pacex": {
+              "gen_ms": 2213.4322590427473,
+              "pause_ms": 65.48171903705224,
+              "e2e_ms": 2565.39345002966
+            }
+          },
+          "pace_minus_cross": {
+            "gen_ms": 1.7827899428084493,
+            "pause_ms": 26.415342988912016,
+            "e2e_ms": 29.283116979058832
+          },
+          "summary_remainder_ms": 1.0849840473383665,
+          "modeled": {
+            "common_pace_gen_ms": 2215.2150489855558,
+            "cross_e2e_equal_gen_ms": 2567.1762399724685,
+            "common_pace_nonpause_ms": 2502.7795049827546,
+            "cross_e2e_pause_only_ms": 2568.261224019807
+          }
+        },
+        {
+          "question": 5,
+          "measured_medians": {
+            "pace": {
+              "gen_ms": 2204.6118400176056,
+              "pause_ms": 91.86696499818936,
+              "e2e_ms": 2589.972866990138
+            },
+            "pacex": {
+              "gen_ms": 2209.171724971384,
+              "pause_ms": 65.25784998666495,
+              "e2e_ms": 2566.213459998835
+            }
+          },
+          "pace_minus_cross": {
+            "gen_ms": -4.559884953778237,
+            "pause_ms": 26.60911501152441,
+            "e2e_ms": 23.759406991302967
+          },
+          "summary_remainder_ms": 1.7101769335567951,
+          "modeled": {
+            "common_pace_gen_ms": 2204.6118400176056,
+            "cross_e2e_equal_gen_ms": 2561.6535750450566,
+            "common_pace_nonpause_ms": 2498.1059019919485,
+            "cross_e2e_pause_only_ms": 2563.3637519786134
+          }
+        },
+        {
+          "question": 9,
+          "measured_medians": {
+            "pace": {
+              "gen_ms": 2280.0400219857693,
+              "pause_ms": 92.34786801971495,
+              "e2e_ms": 2668.856421019882
+            },
+            "pacex": {
+              "gen_ms": 2222.9377980111167,
+              "pause_ms": 65.71406993316486,
+              "e2e_ms": 2584.0013090055436
+            }
+          },
+          "pace_minus_cross": {
+            "gen_ms": 57.10222397465259,
+            "pause_ms": 26.633798086550087,
+            "e2e_ms": 84.85511201433837
+          },
+          "summary_remainder_ms": 1.119089953135699,
+          "modeled": {
+            "common_pace_gen_ms": 2280.0400219857693,
+            "cross_e2e_equal_gen_ms": 2641.103532980196,
+            "common_pace_nonpause_ms": 2576.508553000167,
+            "cross_e2e_pause_only_ms": 2642.222622933332
+          }
+        },
+        {
+          "question": 13,
+          "measured_medians": {
+            "pace": {
+              "gen_ms": 2219.824712956324,
+              "pause_ms": 92.68739802064374,
+              "e2e_ms": 2611.324248020537
+            },
+            "pacex": {
+              "gen_ms": 2242.1302429866046,
+              "pause_ms": 66.42307701986283,
+              "e2e_ms": 2606.2226959620602
+            }
+          },
+          "pace_minus_cross": {
+            "gen_ms": -22.30553003028035,
+            "pause_ms": 26.26432100078091,
+            "e2e_ms": 5.101552058476955
+          },
+          "summary_remainder_ms": 1.142761087976396,
+          "modeled": {
+            "common_pace_gen_ms": 2219.824712956324,
+            "cross_e2e_equal_gen_ms": 2583.91716593178,
+            "common_pace_nonpause_ms": 2518.6368499998935,
+            "cross_e2e_pause_only_ms": 2585.0599270197563
+          }
+        },
+        {
+          "question": 17,
+          "measured_medians": {
+            "pace": {
+              "gen_ms": 2200.8495740010403,
+              "pause_ms": 92.79192000394687,
+              "e2e_ms": 2590.1093339780346
+            },
+            "pacex": {
+              "gen_ms": 2199.9656750122085,
+              "pause_ms": 65.60762802837417,
+              "e2e_ms": 2562.8718830412254
+            }
+          },
+          "pace_minus_cross": {
+            "gen_ms": 0.8838989888317883,
+            "pause_ms": 27.184291975572705,
+            "e2e_ms": 27.237450936809182
+          },
+          "summary_remainder_ms": -0.8307400275953114,
+          "modeled": {
+            "common_pace_gen_ms": 2200.8495740010403,
+            "cross_e2e_equal_gen_ms": 2563.755782030057,
+            "common_pace_nonpause_ms": 2497.3174139740877,
+            "cross_e2e_pause_only_ms": 2562.925042002462
+          }
+        },
+        {
+          "question": 25,
+          "measured_medians": {
+            "pace": {
+              "gen_ms": 2205.7347429799847,
+              "pause_ms": 92.14406198589131,
+              "e2e_ms": 2593.239293026272
+            },
+            "pacex": {
+              "gen_ms": 2209.73831100855,
+              "pause_ms": 65.51997596397996,
+              "e2e_ms": 2570.184812997468
+            }
+          },
+          "pace_minus_cross": {
+            "gen_ms": -4.003568028565496,
+            "pause_ms": 26.624086021911353,
+            "e2e_ms": 23.05448002880439
+          },
+          "summary_remainder_ms": 0.43396203545853496,
+          "modeled": {
+            "common_pace_gen_ms": 2205.7347429799847,
+            "cross_e2e_equal_gen_ms": 2566.1812449689023,
+            "common_pace_nonpause_ms": 2501.095231040381,
+            "cross_e2e_pause_only_ms": 2566.615207004361
+          }
+        }
+      ]
+    },
+    "128": {
+      "width": 128,
+      "repetitions_per_question_and_method": 3,
+      "full_batch_records": 36,
+      "observed": {
+        "mean_of_medians": {
+          "pace": {
+            "gen_ms": 3358.244086994091,
+            "pause_ms": 260.2353771799244,
+            "e2e_ms": 3913.0123586704335
+          },
+          "pacex": {
+            "gen_ms": 3289.105947992842,
+            "pause_ms": 154.8547829928187,
+            "e2e_ms": 3737.773793002513
+          }
+        },
+        "pace_minus_cross": {
+          "gen_ms": 69.13813900124903,
+          "pause_ms": 105.3805941871057,
+          "e2e_ms": 175.23856566792043
+        },
+        "pause_reduction_pct": 40.49433836747204,
+        "e2e_reduction_pct": 4.478354515789547,
+        "summary_remainder_ms": 0.7198324795657148,
+        "question_ranges_ms": {
+          "gen_ms": [
+            -83.44485802808776,
+            188.82554897572845
+          ],
+          "pause_ms": [
+            104.94305996689945,
+            106.23377904994413
+          ],
+          "e2e_ms": [
+            22.206415073014796,
+            293.6133699840866
+          ]
+        }
+      },
+      "counterfactual": {
+        "equal_gen": {
+          "pace_e2e_ms": 3913.0123586704335,
+          "cross_e2e_ms": 3806.911932003762,
+          "saving_ms": 106.10042666667141,
+          "reduction_pct": 2.7114769119390743
+        },
+        "pause_only": {
+          "pace_e2e_ms": 3913.0123586704335,
+          "cross_e2e_ms": 3807.6317644833275,
+          "saving_ms": 105.380594187106,
+          "reduction_pct": 2.6930810467185005
+        }
+      },
+      "by_question": [
+        {
+          "question": 1,
+          "measured_medians": {
+            "pace": {
+              "gen_ms": 3303.301644977182,
+              "pause_ms": 260.01791399903595,
+              "e2e_ms": 3854.3283810140565
+            },
+            "pacex": {
+              "gen_ms": 3246.962626988534,
+              "pause_ms": 154.54896999290213,
+              "e2e_ms": 3690.483109035995
+            }
+          },
+          "pace_minus_cross": {
+            "gen_ms": 56.339017988648266,
+            "pause_ms": 105.46894400613382,
+            "e2e_ms": 163.84527197806165
+          },
+          "summary_remainder_ms": 2.037309983279556,
+          "modeled": {
+            "common_pace_gen_ms": 3303.301644977182,
+            "cross_e2e_equal_gen_ms": 3746.822127024643,
+            "common_pace_nonpause_ms": 3594.3104670150205,
+            "cross_e2e_pause_only_ms": 3748.8594370079227
+          }
+        },
+        {
+          "question": 5,
+          "measured_medians": {
+            "pace": {
+              "gen_ms": 3248.059510020539,
+              "pause_ms": 260.78097900608554,
+              "e2e_ms": 3807.0711840409786
+            },
+            "pacex": {
+              "gen_ms": 3331.504368048627,
+              "pause_ms": 155.3088009241037,
+              "e2e_ms": 3784.8647689679638
+            }
+          },
+          "pace_minus_cross": {
+            "gen_ms": -83.44485802808776,
+            "pause_ms": 105.47217808198184,
+            "e2e_ms": 22.206415073014796
+          },
+          "summary_remainder_ms": 0.179095019120723,
+          "modeled": {
+            "common_pace_gen_ms": 3248.059510020539,
+            "cross_e2e_equal_gen_ms": 3701.419910939876,
+            "common_pace_nonpause_ms": 3546.290205034893,
+            "cross_e2e_pause_only_ms": 3701.5990059589967
+          }
+        },
+        {
+          "question": 9,
+          "measured_medians": {
+            "pace": {
+              "gen_ms": 3381.4046250190586,
+              "pause_ms": 259.6457950421609,
+              "e2e_ms": 3933.2207220140845
+            },
+            "pacex": {
+              "gen_ms": 3301.1968579958193,
+              "pause_ms": 154.70273507526144,
+              "e2e_ms": 3748.840143030975
+            }
+          },
+          "pace_minus_cross": {
+            "gen_ms": 80.20776702323928,
+            "pause_ms": 104.94305996689945,
+            "e2e_ms": 184.38057898310944
+          },
+          "summary_remainder_ms": -0.770248007029295,
+          "modeled": {
+            "common_pace_gen_ms": 3381.4046250190586,
+            "cross_e2e_equal_gen_ms": 3829.0479100542143,
+            "common_pace_nonpause_ms": 3673.5749269719236,
+            "cross_e2e_pause_only_ms": 3828.277662047185
+          }
+        },
+        {
+          "question": 13,
+          "measured_medians": {
+            "pace": {
+              "gen_ms": 3442.3708609538153,
+              "pause_ms": 260.8270160271786,
+              "e2e_ms": 3997.6218979572877
+            },
+            "pacex": {
+              "gen_ms": 3253.545311978087,
+              "pause_ms": 154.59323697723448,
+              "e2e_ms": 3704.008527973201
+            }
+          },
+          "pace_minus_cross": {
+            "gen_ms": 188.82554897572845,
+            "pause_ms": 106.23377904994413,
+            "e2e_ms": 293.6133699840866
+          },
+          "summary_remainder_ms": -1.4459580415859818,
+          "modeled": {
+            "common_pace_gen_ms": 3442.3708609538153,
+            "cross_e2e_equal_gen_ms": 3892.8340769489296,
+            "common_pace_nonpause_ms": 3736.794881930109,
+            "cross_e2e_pause_only_ms": 3891.3881189073436
+          }
+        },
+        {
+          "question": 17,
+          "measured_medians": {
+            "pace": {
+              "gen_ms": 3387.4307780060917,
+              "pause_ms": 259.8942670156248,
+              "e2e_ms": 3942.458378034644
+            },
+            "pacex": {
+              "gen_ms": 3367.273291980382,
+              "pause_ms": 154.79628404136747,
+              "e2e_ms": 3816.1867629969493
+            }
+          },
+          "pace_minus_cross": {
+            "gen_ms": 20.15748602570966,
+            "pause_ms": 105.09798297425732,
+            "e2e_ms": 126.27161503769457
+          },
+          "summary_remainder_ms": 1.0161460377275944,
+          "modeled": {
+            "common_pace_gen_ms": 3387.4307780060917,
+            "cross_e2e_equal_gen_ms": 3836.344249022659,
+            "common_pace_nonpause_ms": 3682.564111019019,
+            "cross_e2e_pause_only_ms": 3837.3603950603865
+          }
+        },
+        {
+          "question": 25,
+          "measured_medians": {
+            "pace": {
+              "gen_ms": 3386.8971029878594,
+              "pause_ms": 260.2462919894606,
+              "e2e_ms": 3943.373588961549
+            },
+            "pacex": {
+              "gen_ms": 3234.153230965603,
+              "pause_ms": 155.17867094604298,
+              "e2e_ms": 3682.2594460099936
+            }
+          },
+          "pace_minus_cross": {
+            "gen_ms": 152.74387202225626,
+            "pause_ms": 105.0676210434176,
+            "e2e_ms": 261.11414295155555
+          },
+          "summary_remainder_ms": 3.302649885881692,
+          "modeled": {
+            "common_pace_gen_ms": 3386.8971029878594,
+            "cross_e2e_equal_gen_ms": 3835.00331803225,
+            "common_pace_nonpause_ms": 3683.1272969720885,
+            "cross_e2e_pause_only_ms": 3838.3059679181315
+          }
+        }
       ]
     }
   },

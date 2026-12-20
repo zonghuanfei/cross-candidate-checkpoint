@@ -39,16 +39,18 @@
   [
     [
       "Candidates",
-      "Batch pause (ms)PACE / Cross",
+      "Batch pause (ms)\nPACE / Cross",
       "Pause reduction",
-      "End to end (s)PACE / Cross",
-      "End-to-end reduction"
+      "End to end (s)\nPACE / Cross",
+      "Observed E2E\nreduction",
+      "Pause-only\nestimate"
     ],
     [
       "16",
       "42.1 / 34.9",
       "17.10%",
       "2.392 / 2.385",
+      "0.30%",
       "0.30%"
     ],
     [
@@ -56,14 +58,16 @@
       "92.3 / 65.7",
       "28.85%",
       "2.608 / 2.576",
-      "1.24%"
+      "1.24%",
+      "1.02%"
     ],
     [
       "128",
       "260.2 / 154.9",
       "40.49%",
       "3.913 / 3.738",
-      "4.48%"
+      "4.48%",
+      "2.69%"
     ]
   ],
   [

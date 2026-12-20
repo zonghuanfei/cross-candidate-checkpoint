@@ -1,33 +1,61 @@
 # Reconstructing the Cross experiments
 
-## Reading the two manuscript layouts
+## Manuscript and data
 
-The [repository manuscript](https://github.com/zonghuanfei/cross-candidate-checkpoint/blob/main/paper/Cross_English_Manuscript.docx) is *Joint Compression and Restoration of Recurrent States for Multi-Candidate Generation*. The six-figure revision is *Cross-Candidate Quantization for Faster Checkpointing of Recurrent States*. The main measurements are the same. The first version presents them by dataset, while the revision presents them by checkpoint format.
+The [English manuscript](../paper/Cross_English_Manuscript.pdf) and [Chinese manuscript](../paper/Cross_中文论文.pdf) use identical table and figure numbers. Both are available as editable Word files in [paper](../paper).
 
-| Experiment | Repository manuscript | Six-figure revision | Source under `benchmarks/` |
-|---|---|---|---|
-| 60-question comparison | Table 1 | Table 2 and Figure 4 | [main](../benchmarks/main/observations.json) |
-| Batch width and selective restore | Table 2 and text | Table 3 and Figure 5 | width16, width32, width128 |
-| DASC-NR adaptation | Table 3 | Table 6 | dasc |
-| Other codecs | Table 4 | Table 5 | codecs |
-| Grouping at a fixed storage budget | Table 5 and Figure 4 | Table 1 and Figure 3 | grouping |
-| Additional models | Table 6 | Table 4 | dense27, moe35 |
-| Suffix length | Figure 3 | Figure 6 | main, eos, live513 |
-| Write and restore diagram | Figure 1 | Figure 2 | codec illustration |
-| Grouping example | Figure 2 | Figure 1 | numerical illustration |
+| Experiment | Location | Source under `benchmarks/` |
+|---|---|---|
+| 60-question comparison | Table 1 | [main](../benchmarks/main/observations.json) |
+| Full-batch restoration at three widths | Table 2 | [width16](../benchmarks/width16/observations.json), [width32](../benchmarks/width32/observations.json), [width128](../benchmarks/width128/observations.json) |
+| DASC-NR adaptation | Table 3 | dasc |
+| Other codecs | Table 4 | codecs |
+| Grouping at a fixed storage budget | Table 5 and Figure 4 | grouping |
+| Additional models | Table 6 | dense27, moe35 |
+| Suffix length | Figure 3 | main, eos, live513 |
+| Write and restore diagram | Figure 1 | codec illustration |
+| Grouping example | Figure 2 | numerical illustration |
 
 ### Local analysis
 
-Run `python tools/main60.py` to print the first table, or `python tools/reproduce.py --out local_summary.json` for all results. The output contains `tables` in the repository order and `revised_tables` in the six-figure order. Each list contains just the data rows. The reference files [manuscript_tables.json](../analysis/manuscript_tables.json) and [revised_tables.json](../analysis/revised_tables.json) also include headers. [Recorded results](../analysis/recomputed.json) provide a copy of the full output.
+Run `python tools/main60.py` to print the first table, or `python tools/reproduce.py --out local_summary.json` for all results. In the [full output](../analysis/recomputed.json), `tables` follows the order above. The reference file [manuscript_tables.json](../analysis/manuscript_tables.json) includes the column labels. For compatibility, `revised_tables` retains the [alternate numerical summaries](../analysis/revised_tables.json) used to check the same runs by checkpoint format. Use `tables[1]` for Table 2 and `table2_attribution` for the full timing breakdown.
 
 The paired exports [CSV](../results/paired_60.csv) and [JSON](../results/paired_60.json) are derived from the main observation file. The code checks the 60 distinct source identifiers, per-format coverage, answer labels, trajectory lengths, stored reference tokens and both sets of table rows. [Dataset summaries](../analysis/by_dataset.csv), [phase timings](../analysis/length_components.csv) and [selective restore measurements](../analysis/selective_restore.csv) give additional detail.
 
-`python figures/draw.py` produces the six-figure layout in English and Chinese. The earlier four-figure manuscript uses a different order and artwork. [Figure data](../figures/data/figure_data.json) are checked against observations for the four quantitative plots.
+Run `python figures/draw.py` to rebuild the four embedded SVGs in both languages under `figures/rebuilt/`. The reproduction script checks the [data](../figures/data/figure_data.json) for Figures 3 and 4 as well as the paired and selective-restore results.
+
+### Table 2 timing attribution
+
+Run `python tools/table2_attribution.py --out local_table2.json` from the repository root. It requires only Python 3.10 or newer. The [reference output](../analysis/table2_attribution.json) includes the inputs to each calculation under `by_question`. The [analysis script](../tools/table2_attribution.py) reads the archived observations without changing them.
+
+**Cohort.** The [width driver](../experiments/studies/wide_pc_trial.py) uses the same 128 trajectories per question at each width, truncating the bank to the requested batch size. Filter to `keep == b` for full restoration. Each of questions 1, 5, 9, 13, 17 and 25 has five repetitions per method at widths 16 and 32, and three at 128. This gives 60, 60 and 36 full-batch records, respectively. The single-candidate readbacks are analyzed separately. The 60-question main comparison and earlier timing pilot do not enter this calculation.
+
+**Timers.** `pace` denotes PACE-4 and `pacex` denotes Cross. Both use the same active PACE decoder. The [timer](../experiments/q27/abl2026_timer.py) synchronizes the GPU at measurement boundaries.
+
+| Symbol | Field | Boundaries |
+|---|---|---|
+| G | `gen_ms` | From the end of shared prefill through request setup and decoding to token 81 |
+| S | `pause_ms` | Batch write plus readback and generation of the first token after restoration |
+| E | `e2e_ms` | Start of prefill through that first new token, including the interval between writing and reading |
+
+**Order of operations.** At a fixed width, take the median of each field independently for each question and method. In the expressions below, P indicates PACE and C indicates Cross. Compute each contrast on matched question medians, then average over the six questions. Divide the mean saving by the mean baseline, without intermediate rounding. The denominator is mean S_P for the pause reduction and mean E_P for all end-to-end reductions.
+
+| Comparison | Cross time on a given question | Saving relative to PACE |
+|---|---|---|
+| Observed end to end | E_C | E_P − E_C |
+| Equal generation time | E_C − G_C + G_P | (E_P − E_C) − (G_P − G_C) |
+| Only the pause varies | E_P − S_P + S_C | S_P − S_C |
+
+**At 128 candidates**, the measured PACE and Cross totals average 3,913.01 and 3,737.77 ms. Their difference is 175.24 ms (4.48%). Generation accounts for a 69.14 ms difference in the summaries. The signed difference changes direction across questions (−83.44 to +188.83 ms), while every pause is shorter with Cross (104.94 to 106.23 ms saved). The records do not establish a cause for the generation difference.
+
+Matching generation time alone gives an estimated Cross total of 3,806.91 ms and a 106.10 ms reduction (2.71%). Holding all non-pause time at the PACE baseline gives 3,807.63 ms and a 105.38 ms reduction (2.69%). This last percentage is the final column of Table 2. The 40.49% pause reduction uses only the PACE pause as its denominator. Both adjusted totals are statistical estimates from the same runs. Neither is an additional measurement or a causal estimate.
+
+The 0.72 ms remainder is the end-to-end difference less the generation and pause differences. It includes differences in prefill and the interval between writing and reading, together with the nonadditivity of separately computed medians. The recorded fields do not identify these contributions individually.
 
 ### Study design
 
 - The 60-question run and 6-question timing runs are distinct. See the [subset and repetition details](../results/README.md). The first pause allocation is 20 questions per dataset. There is one timing per format and question at each measured pause in the main run.
-- Table 2 of the repository manuscript gives means of per-question medians. For each width the same six questions are used for one-candidate and full-batch readback. Each timing field is aggregated separately, so rounded medians of individual phases need not add to the median total.
+- Table 2 of the repository manuscript gives means of per-question medians. For each width the same six questions are used for one-candidate and full-batch readback. Each timing field is aggregated separately, so the medians of individual phases need not add to the median total even before rounding.
 - Grouping compares 16 ARC-Challenge and 16 MMLU-Pro snapshots against direct restoration of the same FP32 states. The dense grids use two FP16 parameters per group of 32. The `writeback` study checks an additional 12 questions after four-bit writeback.
 - Each additional model uses its own token bank and 12 questions at two lengths. `fork`, `fork_free_dasc` and `hybrid` contain the other budget and head-selection studies.
 - `dasc` compares the two DASC-NR variants to Cross. `codecs` compares DSQ-2 and ZFP-2 to Cross. Each study uses 12 questions at position 81 and six at 513. They use separate timing runs and their own Cross measurements.
